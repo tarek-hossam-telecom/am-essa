@@ -235,6 +235,8 @@
   if(standalone || localStorage.getItem("amessa.installed")) { bar.hidden = true; }
   else {
     setTimeout(function(){ bar.hidden = false; requestAnimationFrame(function(){ bar.classList.add("show"); }); }, 2600);
+    setTimeout(function(){ if(!deferred) hideBar(); }, 11000);
+    window.addEventListener("scroll", function(){ if(bar.classList.contains("show")) hideBar(); }, {passive:true, once:true});
   }
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault(); deferred = e; bar.hidden = false; bar.classList.add("show");
