@@ -131,6 +131,7 @@
   function openItem(el){
     var sizes = [];
     try{ sizes = JSON.parse(el.dataset.sizes); }catch(e){}
+    if(!Array.isArray(sizes)) sizes = [[null, sizes]];
     cur = {n: el.dataset.name, c: el.dataset.c, sizes: sizes};
     size = sizes.length ? sizes[0][0] : null; qty = 1;
     $("#itemTitle").textContent = cur.n;
@@ -148,7 +149,7 @@
         });
         opts.appendChild(b);
       });
-    } else { opts.innerHTML = '<span class="opt" aria-pressed="true">'+(sizes.length? (sizes[0][0]||"سعر")+" ":"")+"<b>"+(sizes.length?sizes[0][1]:"")+" ج</b></span>"; }
+    } else { opts.innerHTML = '<span class="opt" aria-pressed="true">'+(sizes[0][0]||"السعر")+" <b>"+sizes[0][1]+" ج</b></span>"; }
     priceOf(); openPanel();
   }
   function priceOf(){
