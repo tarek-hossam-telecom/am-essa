@@ -53,12 +53,11 @@ jobs:
       - name: Build site folder
         run: |
           set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           mkdir -p _site
           cp index.html app.css app.js menu.json manifest.json sw.js icon.svg img-*.webp _site/
-          if command -v convert >/dev/null 2>&1; then
-            convert -background none icon.svg -resize 192x192 _site/icon-192.png || true
-            convert -background none icon.svg -resize 512x512 _site/icon-512.png || true
-          fi
+          rsvg-convert -w 192 -h 192 icon.svg -o _site/icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg -o _site/icon-512.png
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
