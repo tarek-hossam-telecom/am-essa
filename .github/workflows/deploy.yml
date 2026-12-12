@@ -25,6 +25,10 @@ jobs:
             curl -fsSL --retry 4 --retry-delay 2 -A 'Mozilla/5.0' "$1" -o "img-$2.webp"
             sz=$(stat -c%s "img-$2.webp"); echo "img-$2.webp ${sz}b"; test "$sz" -gt 2000
           }
+          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=1200' -o hero.webp
+          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=900' -o hero2.webp
+          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/2887ca31-8bac-4fa2-8de1-2de830fa9cc0.jpg' -o logo.jpg
+          test -s hero.webp && test -s logo.jpg
           dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=400' kofta
           dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/6103FC292E02839A5EF110047FE8499E?width=400' chicken-kofta
           dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=400' kebab
@@ -55,7 +59,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           mkdir -p _site
-          cp index.html app.css app.js menu.json manifest.json sw.js icon.svg img-*.webp _site/
+          cp index.html preview.html app.css app.js menu.json manifest.json sw.js icon.svg logo.jpg hero.webp hero2.webp img-*.webp _site/
           rsvg-convert -w 192 -h 192 icon.svg -o _site/icon-192.png
           rsvg-convert -w 512 -h 512 icon.svg -o _site/icon-512.png
           ls -la _site
