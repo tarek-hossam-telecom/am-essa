@@ -59,7 +59,7 @@
   function cartList(){ return Object.keys(CART).map(function(k){ return CART[k]; }); }
   function cartCount(){ return cartList().reduce(function(a,i){ return a+i.q; },0); }
   function cartSum(){ return cartList().reduce(function(a,i){ return a+i.q*i.p; },0); }
-  function money(n){ return n.toLocaleString("ar-EG")+" ج"; }
+  function money(n){ return n.toLocaleString("en-US")+" ج"; }
 
   function paintCart(){
     var n = cartCount(), sum = cartSum();
