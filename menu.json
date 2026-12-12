@@ -1,0 +1,1419 @@
+{
+ "updated": "2026-05-13",
+ "source": "منيو المطعم المطبوع",
+ "currency": "EGP",
+ "categories": [
+  {
+   "id": "weights",
+   "name": "أوزان المشويات",
+   "items": [
+    {
+     "name": "كفتة مشوية",
+     "desc": "لحمة بلدي مفرومة على الفحم",
+     "img": "kofta.webp",
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 185
+      },
+      {
+       "label": "نص",
+       "price": 360
+      },
+      {
+       "label": "كيلو",
+       "price": 700
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كباب بتلو",
+     "desc": "قطع بتلو متبّلة على السيخ",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 285
+      },
+      {
+       "label": "نص",
+       "price": 560
+      },
+      {
+       "label": "كيلو",
+       "price": 1100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فليتو مشوي",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 310
+      },
+      {
+       "label": "نص",
+       "price": 610
+      },
+      {
+       "label": "كيلو",
+       "price": 1200
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "روزيف بلدي مشوي",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 285
+      },
+      {
+       "label": "نص",
+       "price": 560
+      },
+      {
+       "label": "كيلو",
+       "price": 1100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "لحمة تريانكو",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 235
+      },
+      {
+       "label": "نص",
+       "price": 460
+      },
+      {
+       "label": "كيلو",
+       "price": 900
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سدق مشوي",
+     "desc": "سجق بلدي على الفحم",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 185
+      },
+      {
+       "label": "نص",
+       "price": 360
+      },
+      {
+       "label": "كيلو",
+       "price": 700
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "طرب بلدي مشوي",
+     "desc": "الطرب الإسكندراني",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 260
+      },
+      {
+       "label": "نص",
+       "price": 510
+      },
+      {
+       "label": "كيلو",
+       "price": 1000
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كبدة مشوية",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 135
+      },
+      {
+       "label": "نص",
+       "price": 260
+      },
+      {
+       "label": "كيلو",
+       "price": 500
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شيش طاووق",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 185
+      },
+      {
+       "label": "نص",
+       "price": 360
+      },
+      {
+       "label": "كيلو",
+       "price": 700
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كفتة فراخ",
+     "desc": "",
+     "img": "chicken-kofta.webp",
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 160
+      },
+      {
+       "label": "نص",
+       "price": 310
+      },
+      {
+       "label": "كيلو",
+       "price": 600
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "birds",
+   "name": "مشويات الطيور",
+   "items": [
+    {
+     "name": "فراخ مشوية",
+     "desc": "على الفحم، ومعاها سلطات وعيش",
+     "img": null,
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 175
+      },
+      {
+       "label": "كيلو",
+       "price": 330
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فراخ تندوري",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 190
+      },
+      {
+       "label": "كيلو",
+       "price": 360
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فراخ مسحب",
+     "desc": "مخلية ومتبّلة",
+     "img": "mosahab.webp",
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 200
+      },
+      {
+       "label": "كيلو",
+       "price": 380
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فراخ محشية",
+     "desc": "فرخة كاملة محشية",
+     "img": "stuffed-chicken.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 450
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "بطة محشية",
+     "desc": "",
+     "img": "duck.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 760
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فرد حمام",
+     "desc": "حمام مشوي",
+     "img": "pigeon.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 220
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "eskandarani",
+   "name": "اسكندراني عم عيسى",
+   "items": [
+    {
+     "name": "كبدة اسكندراني",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 140
+      },
+      {
+       "label": "نص",
+       "price": 260
+      },
+      {
+       "label": "كيلو",
+       "price": 500
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كلوي",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 140
+      },
+      {
+       "label": "نص",
+       "price": 260
+      },
+      {
+       "label": "كيلو",
+       "price": 500
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سدق اسكندراني",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 190
+      },
+      {
+       "label": "نص",
+       "price": 360
+      },
+      {
+       "label": "كيلو",
+       "price": 700
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "sandwiches",
+   "name": "سندوتشات عم عيسى",
+   "items": [
+    {
+     "name": "كفتة مشوية",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "فينو",
+       "price": 35
+      },
+      {
+       "label": "شامي",
+       "price": 60
+      },
+      {
+       "label": "بتي بان",
+       "price": 60
+      },
+      {
+       "label": "دبل",
+       "price": 95
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كباب بتلو",
+     "desc": "",
+     "img": "kebab.webp",
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 100
+      },
+      {
+       "label": "بتي بان",
+       "price": 100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "روزيف",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 100
+      },
+      {
+       "label": "بتي بان",
+       "price": 100
+      },
+      {
+       "label": "دبل",
+       "price": 180
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سندوتش فليتو",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 100
+      },
+      {
+       "label": "بتي بان",
+       "price": 100
+      },
+      {
+       "label": "دبل",
+       "price": 180
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "لحمة تريانكو",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 80
+      },
+      {
+       "label": "بتي بان",
+       "price": 80
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "طرب مشوي",
+     "desc": "",
+     "img": "tarb.webp",
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 90
+      },
+      {
+       "label": "بتي بان",
+       "price": 90
+      },
+      {
+       "label": "دبل",
+       "price": 160
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سدق مشوي",
+     "desc": "",
+     "img": "sujuk.webp",
+     "sizes": [
+      {
+       "label": "فينو",
+       "price": 35
+      },
+      {
+       "label": "شامي",
+       "price": 60
+      },
+      {
+       "label": "بتي بان",
+       "price": 60
+      },
+      {
+       "label": "دبل",
+       "price": 95
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كبدة اسكندراني",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "فينو",
+       "price": 15
+      },
+      {
+       "label": "شامي",
+       "price": 30
+      },
+      {
+       "label": "بتي بان",
+       "price": 30
+      },
+      {
+       "label": "دبل",
+       "price": 50
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كبدة مشوية",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 50
+      },
+      {
+       "label": "بتي بان",
+       "price": 50
+      },
+      {
+       "label": "دبل",
+       "price": 85
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كلوي",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "فينو",
+       "price": 20
+      },
+      {
+       "label": "شامي",
+       "price": 35
+      },
+      {
+       "label": "بتي بان",
+       "price": 35
+      },
+      {
+       "label": "دبل",
+       "price": 55
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شيش طاووق",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 70
+      },
+      {
+       "label": "بتي بان",
+       "price": 70
+      },
+      {
+       "label": "دبل",
+       "price": 100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كفتة فراخ",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "فينو",
+       "price": 30
+      },
+      {
+       "label": "شامي",
+       "price": 50
+      },
+      {
+       "label": "بتي بان",
+       "price": 50
+      },
+      {
+       "label": "دبل",
+       "price": 90
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "صدور فيليه",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 70
+      },
+      {
+       "label": "بتي بان",
+       "price": 70
+      },
+      {
+       "label": "دبل",
+       "price": 100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شيش تندوري",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "شامي",
+       "price": 80
+      },
+      {
+       "label": "بتي بان",
+       "price": 80
+      },
+      {
+       "label": "دبل",
+       "price": 150
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "bread",
+   "name": "عيش باللحمة",
+   "items": [
+    {
+     "name": "عيش باللحمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 120
+      },
+      {
+       "label": "واش بيتزا",
+       "price": 150
+      },
+      {
+       "label": "ويتش",
+       "price": 60
+      },
+      {
+       "label": "ويتش جبنة",
+       "price": 70
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "عيش بالسدق",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 130
+      },
+      {
+       "label": "واش بيتزا",
+       "price": 160
+      },
+      {
+       "label": "ويتش",
+       "price": 65
+      },
+      {
+       "label": "ويتش جبنة",
+       "price": 75
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "عيش بالبسطرمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 130
+      },
+      {
+       "label": "واش بيتزا",
+       "price": 160
+      },
+      {
+       "label": "ويتش",
+       "price": 65
+      },
+      {
+       "label": "ويتش جبنة",
+       "price": 75
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مشكل لحوم",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 145
+      },
+      {
+       "label": "واش بيتزا",
+       "price": 170
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "عيش فراخ",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 130
+      },
+      {
+       "label": "واش بيتزا",
+       "price": 170
+      },
+      {
+       "label": "ويتش",
+       "price": 70
+      },
+      {
+       "label": "ويتش جبنة",
+       "price": 80
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مشكل جبن",
+     "desc": "",
+     "img": "cheese.webp",
+     "sizes": [
+      {
+       "label": "عادي",
+       "price": 150
+      },
+      {
+       "label": "ويتش",
+       "price": 85
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "mahshi",
+   "name": "المحاشي",
+   "items": [
+    {
+     "name": "ورق عنب",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 95
+      },
+      {
+       "label": "نص",
+       "price": 190
+      },
+      {
+       "label": "كيلو",
+       "price": 360
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "ممبار",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 95
+      },
+      {
+       "label": "نص",
+       "price": 190
+      },
+      {
+       "label": "كيلو",
+       "price": 360
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "محشي مشكل",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 95
+      },
+      {
+       "label": "نص",
+       "price": 190
+      },
+      {
+       "label": "كيلو",
+       "price": 360
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كرنب (موسمي)",
+     "desc": "في الموسم بس",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 95
+      },
+      {
+       "label": "نص",
+       "price": 190
+      },
+      {
+       "label": "كيلو",
+       "price": 360
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "appetizers",
+   "name": "المقبلات",
+   "items": [
+    {
+     "name": "صينية جلاش رول باللحمة المفرومة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 125
+      },
+      {
+       "label": "كيلو",
+       "price": 225
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "رقاق شرقي",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 125
+      },
+      {
+       "label": "كيلو",
+       "price": 225
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "خضار سوتيه أو مشوي",
+     "desc": "",
+     "img": "veg.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 80
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "طبق مقبلات مشكل",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "نص",
+       "price": 215
+      },
+      {
+       "label": "كيلو",
+       "price": 425
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "باكت بطاطس",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سمبوسك لحمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 100
+      },
+      {
+       "label": "نص",
+       "price": 200
+      },
+      {
+       "label": "كيلو",
+       "price": 400
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سمبوسك بسطرمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 110
+      },
+      {
+       "label": "نص",
+       "price": 210
+      },
+      {
+       "label": "كيلو",
+       "price": 410
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سمبوسك جبنة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 85
+      },
+      {
+       "label": "نص",
+       "price": 160
+      },
+      {
+       "label": "كيلو",
+       "price": 300
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "soups",
+   "name": "الشوربة",
+   "items": [
+    {
+     "name": "شوربة لسان عصفور",
+     "desc": "",
+     "img": "soup-orzo.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 45
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شوربة فراخ بالكريمة والمشروم",
+     "desc": "",
+     "img": "soup-cream.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شوربة خضار بالشعرية",
+     "desc": "",
+     "img": "soup-veg.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 65
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "شوربة حمام",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 135
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "rice",
+   "name": "الأرز والمكرونة",
+   "items": [
+    {
+     "name": "أرز معمر ساده",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 90
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "أرز معمر باللحمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 180
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "أرز أبيض ساده أو بالشعرية",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 40
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "أرز خلطة",
+     "desc": "",
+     "img": "rice.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 40
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "برام شعرية بالمكسرات",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 75
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مكرونة فرن بشاميل",
+     "desc": "",
+     "img": "pasta.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 140
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مكبكة سادة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 70
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مكبكة لحم شمبري",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 300
+      },
+      {
+       "label": "نص",
+       "price": 550
+      },
+      {
+       "label": "كيلو",
+       "price": 1100
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مكبكة لحم ضاني",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "ربع",
+       "price": 330
+      },
+      {
+       "label": "نص",
+       "price": 600
+      },
+      {
+       "label": "كيلو",
+       "price": 1200
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "salads",
+   "name": "سلطات",
+   "items": [
+    {
+     "name": "طحينة",
+     "desc": "",
+     "img": "baba.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "بابا غنوج",
+     "desc": "",
+     "img": "toum.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "ثومية",
+     "desc": "",
+     "img": "salad-green.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سلطة خضراء",
+     "desc": "",
+     "img": "pickles.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "سلطة حاتي",
+     "desc": "",
+     "img": "tandoori.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مخلل مشكل",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "فلفل أبو قلب جامد",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "صوص رانش",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "جبنة قديمة",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "كولو سلو",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "أضافات",
+   "items": [
+    {
+     "name": "إضافة مكسرات",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "عيش (٥ أرغفة)",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 20
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "مياه معدنية",
+     "desc": "",
+     "img": "pepsi.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 10
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "بيبسي / ٧ أب",
+     "desc": "",
+     "img": null,
+     "sizes": [
+      {
+       "label": "",
+       "price": 25
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "name": "وجبات الأطفال",
+   "items": [
+    {
+     "name": "وجبة كفتة أطفال",
+     "desc": "كفتة ورز وبطاطس ولعبة",
+     "img": "kids-kofta.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 120
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "name": "وجبة شيش أطفال",
+     "desc": "شيش ورز وبطاطس ولعبة",
+     "img": "kids-shish.webp",
+     "sizes": [
+      {
+       "label": "",
+       "price": 140
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  }
+ ]
+}
