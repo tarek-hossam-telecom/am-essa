@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عم عيسى | مشويات على الفحم — السيوف وجرين بلازا</title>
+<meta name="description" content="منيو عم عيسى للمشويات: أوزان المشويات على الفحم، مشويات الطيور، اسكندراني، سندوتشات، محاشي وشوربة. فرع السيوف وفرع جرين بلازا — الإسكندرية.">
+<meta name="theme-color" content="#15100c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عم عيسى | مشويات على الفحم">
+<meta property="og:description" content="مشاوي بلدي على الفحم في السيوف وجرين بلازا. شوف المنيو واطلب على واتساب.">
+<meta property="og:image" content="img-mixed-grill.webp">
+<meta property="og:locale" content="ar_EG">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عم عيسى">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" as="image" href="img-mixed-grill.webp" fetchpriority="high">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="install" id="installBar" hidden>
+  <p>ثبّت منيو <strong>عم عيسى</strong> على شاشتك وافتحه من غير نت.</p>
+  <button class="install__btn" id="installBtn" type="button">تثبيت</button>
+  <button class="install__x" id="installX" type="button" aria-label="قفل">×</button>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="عم عيسى">
+    <span class="brand__mark" aria-hidden="true">ع</span>
+    <span class="brand__name">عم عيسى</span>
+  </a>
+  <nav class="nav" aria-label="تنقل">
+    <a href="#menu">المنيو</a>
+    <a href="#branches">الفروع</a>
+    <a href="tel:01204961111">اتصل</a>
+  </nav>
+  <button class="cartbtn" id="cartBtn" type="button" aria-label="السلة">
+    السلة <span class="cartbtn__n" id="cartN" hidden>0</span>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="embers" aria-hidden="true">
+      <span style="inset-inline-start:8%;animation-delay:0s"></span>
+      <span style="inset-inline-start:18%;animation-delay:1.4s"></span>
+      <span style="inset-inline-start:27%;animation-delay:2.6s"></span>
+      <span style="inset-inline-start:38%;animation-delay:.7s"></span>
+      <span style="inset-inline-start:47%;animation-delay:3.4s"></span>
+      <span style="inset-inline-start:56%;animation-delay:1.9s"></span>
+      <span style="inset-inline-start:66%;animation-delay:4.1s"></span>
+      <span style="inset-inline-start:75%;animation-delay:.4s"></span>
+      <span style="inset-inline-start:84%;animation-delay:2.2s"></span>
+      <span style="inset-inline-start:92%;animation-delay:3.1s"></span>
+    </div>
+    <div class="hero__inner">
+      <span class="preview" dir="ltr"><i></i>Unofficial preview</span>
+      <p class="eyebrow">مشويات على الفحم · إسكندرية</p>
+      <h1 class="wordmark">عم عيسى</h1>
+      <p class="lede">الفحم شغّال من الصبح، والمشاوي بلدي على أصولها. فرعين في إسكندرية، ومنيو واحد.</p>
+      <div class="status" id="status"><span class="dot"></span><span id="statusTxt">جاري التحقق…</span></div>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#menu">شوف المنيو</a>
+        <a class="btn btn--ghost" href="https://wa.me/20120496111" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+      <div class="branchpick" id="branchPick" role="group" aria-label="اختار الفرع"></div>
+    </div>
+    <div class="hero__strip">
+      <figure><img src="img-mixed-grill.webp" width="480" height="360" alt="مشاوي مشكلة على الفحم" fetchpriority="high" decoding="async"><figcaption>مشاوي مشكلة</figcaption></figure>
+      <figure><img src="img-kebab.webp" width="480" height="360" alt="سندوتش كباب" decoding="async" loading="lazy"><figcaption>كباب بتلو</figcaption></figure>
+      <figure><img src="img-stuffed-chicken.webp" width="480" height="360" alt="فراخ محشية" decoding="async" loading="lazy"><figcaption>فراخ محشية</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="branches" id="branches">
+    <div class="sec__head reveal">
+      <span class="sec__num">00</span>
+      <div><h2>الفروع</h2><p>السيوف وجرين بلازا — نفس المنيو في الاتنين</p></div>
+    </div>
+    <div class="bgrid"><article class="bcard reveal" data-branch="seyof">
+  <div class="bcard__top"><h3>السيوف</h3><span class="tag tag--trial">مواعيد تجريبية</span></div>
+  <p class="bcard__addr">دوار السيوف — أمام المطافي — عمارات الإسكندرية ١</p>
+  <p class="bcard__hours"><span class="dot"></span> يومياً ١٠ ص — ١٢ م</p>
+  <div class="bcard__acts">
+    <a class="mini" href="tel:01204961111">اتصل</a>
+    <a class="mini" href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%20%D8%B9%D9%8A%D8%B3%D9%89%20%D8%AF%D9%88%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D9%81%D9%8A%20%E2%80%94%20%D8%B9%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9%20%D9%A1%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">الخريطة</a>
+  </div>
+</article><article class="bcard reveal" data-branch="plaza">
+  <div class="bcard__top"><h3>جرين بلازا</h3><span class="tag tag--trial">مواعيد تجريبية</span></div>
+  <p class="bcard__addr">سموحة — مول جرين بلازا، الدور الأول</p>
+  <p class="bcard__hours"><span class="dot"></span> يومياً ١٠ ص — ١٢ م</p>
+  <div class="bcard__acts">
+    <a class="mini" href="tel:01204961111">اتصل</a>
+    <a class="mini" href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%20%D8%B9%D9%8A%D8%B3%D9%89%20%D8%B3%D9%85%D9%88%D8%AD%D8%A9%20%E2%80%94%20%D9%85%D9%88%D9%84%20%D8%AC%D8%B1%D9%8A%D9%86%20%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">الخريطة</a>
+  </div>
+</article></div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menubar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دوّر على صنف… كباب، كفتة، شوربة" autocomplete="off" aria-label="بحث في المنيو">
+      </div>
+      <div class="rail" id="rail"><a class="chip" href="#sec-weights" data-target="sec-weights">أوزان المشويات</a><a class="chip" href="#sec-birds" data-target="sec-birds">مشويات الطيور</a><a class="chip" href="#sec-eskandarani" data-target="sec-eskandarani">اسكندراني عم عيسى</a><a class="chip" href="#sec-sandwiches" data-target="sec-sandwiches">سندوتشات عم عيسى</a><a class="chip" href="#sec-bread" data-target="sec-bread">عيش باللحمة</a><a class="chip" href="#sec-mahshi" data-target="sec-mahshi">المحاشي</a><a class="chip" href="#sec-appetizers" data-target="sec-appetizers">المقبلات</a><a class="chip" href="#sec-soups" data-target="sec-soups">الشوربة</a><a class="chip" href="#sec-rice" data-target="sec-rice">الأرز والمكرونة</a><a class="chip" href="#sec-salads" data-target="sec-salads">سلطات</a><a class="chip" href="#sec-extras" data-target="sec-extras">أضافات</a><a class="chip" href="#sec-kids" data-target="sec-kids">وجبات الأطفال</a></div>
+    </div>
+    <div id="menuBody">
+<section class="sec" id="sec-weights" data-sec="weights"><div class="sec__head reveal"><span class="sec__num">01</span><div><h2>أوزان المشويات</h2><p>على الفحم — بالربع والنص والكيلو</p></div></div><div class="feat"><button class="feat__card reveal" data-c="weights" data-name="كفتة مشوية" data-sizes="[[&quot;ربع&quot;, 185], [&quot;نص&quot;, 360], [&quot;كيلو&quot;, 700]]"><span class="feat__media"><img src="img-kofta.webp" width="480" height="360" alt="كفتة مشوية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">كفتة مشوية</span><span class="feat__desc">لحمة بلدي مفرومة على الفحم</span><span class="feat__row"><span class="feat__price">من 185 <i>ج</i></span> <span class="feat__sizes">3 أحجام</span></span></span></button><button class="feat__card reveal" data-c="weights" data-name="كفتة فراخ" data-sizes="[[&quot;ربع&quot;, 160], [&quot;نص&quot;, 310], [&quot;كيلو&quot;, 600]]"><span class="feat__media"><img src="img-chicken-kofta.webp" width="480" height="360" alt="كفتة فراخ" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">كفتة فراخ</span><span class="feat__row"><span class="feat__price">من 160 <i>ج</i></span> <span class="feat__sizes">3 أحجام</span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:3"><span>ربع</span><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="weights" data-name="كباب بتلو" data-sizes="[[&quot;ربع&quot;, 285], [&quot;نص&quot;, 560], [&quot;كيلو&quot;, 1100]]"><span class="row__txt"><span class="row__name">كباب بتلو</span><span class="row__desc">قطع بتلو متبّلة على السيخ</span></span><div class="prices" style="--n:3"><span class="p">285</span><span class="p">560</span><span class="p">1٬100</span></div></button><button class="row reveal" data-c="weights" data-name="فليتو مشوي" data-sizes="[[&quot;ربع&quot;, 310], [&quot;نص&quot;, 610], [&quot;كيلو&quot;, 1200]]"><span class="row__txt"><span class="row__name">فليتو مشوي</span></span><div class="prices" style="--n:3"><span class="p">310</span><span class="p">610</span><span class="p">1٬200</span></div></button><button class="row reveal" data-c="weights" data-name="روزيف بلدي مشوي" data-sizes="[[&quot;ربع&quot;, 285], [&quot;نص&quot;, 560], [&quot;كيلو&quot;, 1100]]"><span class="row__txt"><span class="row__name">روزيف بلدي مشوي</span></span><div class="prices" style="--n:3"><span class="p">285</span><span class="p">560</span><span class="p">1٬100</span></div></button><button class="row reveal" data-c="weights" data-name="لحمة تريانكو" data-sizes="[[&quot;ربع&quot;, 235], [&quot;نص&quot;, 460], [&quot;كيلو&quot;, 900]]"><span class="row__txt"><span class="row__name">لحمة تريانكو</span></span><div class="prices" style="--n:3"><span class="p">235</span><span class="p">460</span><span class="p">900</span></div></button><button class="row reveal" data-c="weights" data-name="سدق مشوي" data-sizes="[[&quot;ربع&quot;, 185], [&quot;نص&quot;, 360], [&quot;كيلو&quot;, 700]]"><span class="row__txt"><span class="row__name">سدق مشوي</span><span class="row__desc">سجق بلدي على الفحم</span></span><div class="prices" style="--n:3"><span class="p">185</span><span class="p">360</span><span class="p">700</span></div></button><button class="row reveal" data-c="weights" data-name="طرب بلدي مشوي" data-sizes="[[&quot;ربع&quot;, 260], [&quot;نص&quot;, 510], [&quot;كيلو&quot;, 1000]]"><span class="row__txt"><span class="row__name">طرب بلدي مشوي</span><span class="row__desc">الطرب الإسكندراني</span></span><div class="prices" style="--n:3"><span class="p">260</span><span class="p">510</span><span class="p">1٬000</span></div></button><button class="row reveal" data-c="weights" data-name="كبدة مشوية" data-sizes="[[&quot;ربع&quot;, 135], [&quot;نص&quot;, 260], [&quot;كيلو&quot;, 500]]"><span class="row__txt"><span class="row__name">كبدة مشوية</span></span><div class="prices" style="--n:3"><span class="p">135</span><span class="p">260</span><span class="p">500</span></div></button><button class="row reveal" data-c="weights" data-name="شيش طاووق" data-sizes="[[&quot;ربع&quot;, 185], [&quot;نص&quot;, 360], [&quot;كيلو&quot;, 700]]"><span class="row__txt"><span class="row__name">شيش طاووق</span></span><div class="prices" style="--n:3"><span class="p">185</span><span class="p">360</span><span class="p">700</span></div></button></div></section>
+<section class="sec" id="sec-birds" data-sec="birds"><div class="sec__head reveal"><span class="sec__num">02</span><div><h2>مشويات الطيور</h2><p>فراخ على الفحم، محشية ومسحب</p></div></div><div class="feat"><button class="feat__card reveal" data-c="birds" data-name="فراخ مسحب" data-sizes="[[&quot;نص&quot;, 200], [&quot;كيلو&quot;, 380]]"><span class="feat__media"><img src="img-mosahab.webp" width="480" height="360" alt="فراخ مسحب" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">فراخ مسحب</span><span class="feat__desc">مخلية ومتبّلة</span><span class="feat__row"><span class="feat__price">من 200 <i>ج</i></span> <span class="feat__sizes">2 أحجام</span></span></span></button><button class="feat__card reveal" data-c="birds" data-name="فراخ محشية" data-sizes="450"><span class="feat__media"><img src="img-stuffed-chicken.webp" width="480" height="360" alt="فراخ محشية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">فراخ محشية</span><span class="feat__desc">فرخة كاملة محشية</span><span class="feat__row"><span class="feat__price">450 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="birds" data-name="بطة محشية" data-sizes="760"><span class="feat__media"><img src="img-duck.webp" width="480" height="360" alt="بطة محشية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">بطة محشية</span><span class="feat__row"><span class="feat__price">760 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="birds" data-name="فرد حمام" data-sizes="220"><span class="feat__media"><img src="img-pigeon.webp" width="480" height="360" alt="فرد حمام" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">فرد حمام</span><span class="feat__desc">حمام مشوي</span><span class="feat__row"><span class="feat__price">220 <i>ج</i></span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:2"><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="birds" data-name="فراخ مشوية" data-sizes="[[&quot;نص&quot;, 175], [&quot;كيلو&quot;, 330]]"><span class="row__txt"><span class="row__name">فراخ مشوية</span><span class="row__desc">على الفحم، ومعاها سلطات وعيش</span></span><div class="prices" style="--n:2"><span class="p">175</span><span class="p">330</span></div></button><button class="row reveal" data-c="birds" data-name="فراخ تندوري" data-sizes="[[&quot;نص&quot;, 190], [&quot;كيلو&quot;, 360]]"><span class="row__txt"><span class="row__name">فراخ تندوري</span></span><div class="prices" style="--n:2"><span class="p">190</span><span class="p">360</span></div></button></div></section>
+<section class="sec" id="sec-eskandarani" data-sec="eskandarani"><div class="sec__head reveal"><span class="sec__num">03</span><div><h2>اسكندراني عم عيسى</h2><p>بالربع والنص والكيلو — على الطريقة الإسكندراني</p></div></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:3"><span>ربع</span><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="eskandarani" data-name="كبدة اسكندراني" data-sizes="[[&quot;ربع&quot;, 140], [&quot;نص&quot;, 260], [&quot;كيلو&quot;, 500]]"><span class="row__txt"><span class="row__name">كبدة اسكندراني</span></span><div class="prices" style="--n:3"><span class="p">140</span><span class="p">260</span><span class="p">500</span></div></button><button class="row reveal" data-c="eskandarani" data-name="كلوي" data-sizes="[[&quot;ربع&quot;, 140], [&quot;نص&quot;, 260], [&quot;كيلو&quot;, 500]]"><span class="row__txt"><span class="row__name">كلوي</span></span><div class="prices" style="--n:3"><span class="p">140</span><span class="p">260</span><span class="p">500</span></div></button><button class="row reveal" data-c="eskandarani" data-name="سدق اسكندراني" data-sizes="[[&quot;ربع&quot;, 190], [&quot;نص&quot;, 360], [&quot;كيلو&quot;, 700]]"><span class="row__txt"><span class="row__name">سدق اسكندراني</span></span><div class="prices" style="--n:3"><span class="p">190</span><span class="p">360</span><span class="p">700</span></div></button></div></section>
+<section class="sec" id="sec-sandwiches" data-sec="sandwiches"><div class="sec__head reveal"><span class="sec__num">04</span><div><h2>سندوتشات عم عيسى</h2><p>فينو / شامي / بتي بان / دبل</p></div></div><div class="feat"><button class="feat__card reveal" data-c="sandwiches" data-name="كباب بتلو" data-sizes="[[&quot;شامي&quot;, 100], [&quot;بتي بان&quot;, 100]]"><span class="feat__media"><img src="img-kebab.webp" width="480" height="360" alt="كباب بتلو" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">كباب بتلو</span><span class="feat__row"><span class="feat__price">من 100 <i>ج</i></span> <span class="feat__sizes">2 أحجام</span></span></span></button><button class="feat__card reveal" data-c="sandwiches" data-name="طرب مشوي" data-sizes="[[&quot;شامي&quot;, 90], [&quot;بتي بان&quot;, 90], [&quot;دبل&quot;, 160]]"><span class="feat__media"><img src="img-tarb.webp" width="480" height="360" alt="طرب مشوي" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">طرب مشوي</span><span class="feat__row"><span class="feat__price">من 90 <i>ج</i></span> <span class="feat__sizes">3 أحجام</span></span></span></button><button class="feat__card reveal" data-c="sandwiches" data-name="سدق مشوي" data-sizes="[[&quot;فينو&quot;, 35], [&quot;شامي&quot;, 60], [&quot;بتي بان&quot;, 60], [&quot;دبل&quot;, 95]]"><span class="feat__media"><img src="img-sujuk.webp" width="480" height="360" alt="سدق مشوي" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">سدق مشوي</span><span class="feat__row"><span class="feat__price">من 35 <i>ج</i></span> <span class="feat__sizes">4 أحجام</span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:4"><span>فينو</span><span>شامي</span><span>بتي بان</span><span>دبل</span></div></div><div class="list"><button class="row reveal" data-c="sandwiches" data-name="كفتة مشوية" data-sizes="[[&quot;فينو&quot;, 35], [&quot;شامي&quot;, 60], [&quot;بتي بان&quot;, 60], [&quot;دبل&quot;, 95]]"><span class="row__txt"><span class="row__name">كفتة مشوية</span></span><div class="prices" style="--n:4"><span class="p">35</span><span class="p">60</span><span class="p">60</span><span class="p">95</span></div></button><button class="row reveal" data-c="sandwiches" data-name="روزيف" data-sizes="[[&quot;شامي&quot;, 100], [&quot;بتي بان&quot;, 100], [&quot;دبل&quot;, 180]]"><span class="row__txt"><span class="row__name">روزيف</span></span><div class="prices" style="--n:3"><span class="p">100</span><span class="p">100</span><span class="p">180</span></div></button><button class="row reveal" data-c="sandwiches" data-name="سندوتش فليتو" data-sizes="[[&quot;شامي&quot;, 100], [&quot;بتي بان&quot;, 100], [&quot;دبل&quot;, 180]]"><span class="row__txt"><span class="row__name">سندوتش فليتو</span></span><div class="prices" style="--n:3"><span class="p">100</span><span class="p">100</span><span class="p">180</span></div></button><button class="row reveal" data-c="sandwiches" data-name="لحمة تريانكو" data-sizes="[[&quot;شامي&quot;, 80], [&quot;بتي بان&quot;, 80]]"><span class="row__txt"><span class="row__name">لحمة تريانكو</span></span><div class="prices" style="--n:2"><span class="p">80</span><span class="p">80</span></div></button><button class="row reveal" data-c="sandwiches" data-name="كبدة اسكندراني" data-sizes="[[&quot;فينو&quot;, 15], [&quot;شامي&quot;, 30], [&quot;بتي بان&quot;, 30], [&quot;دبل&quot;, 50]]"><span class="row__txt"><span class="row__name">كبدة اسكندراني</span></span><div class="prices" style="--n:4"><span class="p">15</span><span class="p">30</span><span class="p">30</span><span class="p">50</span></div></button><button class="row reveal" data-c="sandwiches" data-name="كبدة مشوية" data-sizes="[[&quot;شامي&quot;, 50], [&quot;بتي بان&quot;, 50], [&quot;دبل&quot;, 85]]"><span class="row__txt"><span class="row__name">كبدة مشوية</span></span><div class="prices" style="--n:3"><span class="p">50</span><span class="p">50</span><span class="p">85</span></div></button><button class="row reveal" data-c="sandwiches" data-name="كلوي" data-sizes="[[&quot;فينو&quot;, 20], [&quot;شامي&quot;, 35], [&quot;بتي بان&quot;, 35], [&quot;دبل&quot;, 55]]"><span class="row__txt"><span class="row__name">كلوي</span></span><div class="prices" style="--n:4"><span class="p">20</span><span class="p">35</span><span class="p">35</span><span class="p">55</span></div></button><button class="row reveal" data-c="sandwiches" data-name="شيش طاووق" data-sizes="[[&quot;شامي&quot;, 70], [&quot;بتي بان&quot;, 70], [&quot;دبل&quot;, 100]]"><span class="row__txt"><span class="row__name">شيش طاووق</span></span><div class="prices" style="--n:3"><span class="p">70</span><span class="p">70</span><span class="p">100</span></div></button><button class="row reveal" data-c="sandwiches" data-name="كفتة فراخ" data-sizes="[[&quot;فينو&quot;, 30], [&quot;شامي&quot;, 50], [&quot;بتي بان&quot;, 50], [&quot;دبل&quot;, 90]]"><span class="row__txt"><span class="row__name">كفتة فراخ</span></span><div class="prices" style="--n:4"><span class="p">30</span><span class="p">50</span><span class="p">50</span><span class="p">90</span></div></button><button class="row reveal" data-c="sandwiches" data-name="صدور فيليه" data-sizes="[[&quot;شامي&quot;, 70], [&quot;بتي بان&quot;, 70], [&quot;دبل&quot;, 100]]"><span class="row__txt"><span class="row__name">صدور فيليه</span></span><div class="prices" style="--n:3"><span class="p">70</span><span class="p">70</span><span class="p">100</span></div></button><button class="row reveal" data-c="sandwiches" data-name="شيش تندوري" data-sizes="[[&quot;شامي&quot;, 80], [&quot;بتي بان&quot;, 80], [&quot;دبل&quot;, 150]]"><span class="row__txt"><span class="row__name">شيش تندوري</span></span><div class="prices" style="--n:3"><span class="p">80</span><span class="p">80</span><span class="p">150</span></div></button></div></section>
+<section class="sec" id="sec-bread" data-sec="bread"><div class="sec__head reveal"><span class="sec__num">05</span><div><h2>عيش باللحمة</h2><p>عادي / واش بيتزا / ويتش / ويتش جبنة وكل باللحمة</p></div></div><div class="feat"><button class="feat__card reveal" data-c="bread" data-name="مشكل جبن" data-sizes="[[&quot;عادي&quot;, 150], [&quot;ويتش&quot;, 85]]"><span class="feat__media"><img src="img-cheese.webp" width="480" height="360" alt="مشكل جبن" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">مشكل جبن</span><span class="feat__row"><span class="feat__price">من 85 <i>ج</i></span> <span class="feat__sizes">2 أحجام</span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:4"><span>عادي</span><span>واش بيتزا</span><span>ويتش</span><span>ويتش جبنة</span></div></div><div class="list"><button class="row reveal" data-c="bread" data-name="عيش باللحمة" data-sizes="[[&quot;عادي&quot;, 120], [&quot;واش بيتزا&quot;, 150], [&quot;ويتش&quot;, 60], [&quot;ويتش جبنة&quot;, 70]]"><span class="row__txt"><span class="row__name">عيش باللحمة</span></span><div class="prices" style="--n:4"><span class="p">120</span><span class="p">150</span><span class="p">60</span><span class="p">70</span></div></button><button class="row reveal" data-c="bread" data-name="عيش بالسدق" data-sizes="[[&quot;عادي&quot;, 130], [&quot;واش بيتزا&quot;, 160], [&quot;ويتش&quot;, 65], [&quot;ويتش جبنة&quot;, 75]]"><span class="row__txt"><span class="row__name">عيش بالسدق</span></span><div class="prices" style="--n:4"><span class="p">130</span><span class="p">160</span><span class="p">65</span><span class="p">75</span></div></button><button class="row reveal" data-c="bread" data-name="عيش بالبسطرمة" data-sizes="[[&quot;عادي&quot;, 130], [&quot;واش بيتزا&quot;, 160], [&quot;ويتش&quot;, 65], [&quot;ويتش جبنة&quot;, 75]]"><span class="row__txt"><span class="row__name">عيش بالبسطرمة</span></span><div class="prices" style="--n:4"><span class="p">130</span><span class="p">160</span><span class="p">65</span><span class="p">75</span></div></button><button class="row reveal" data-c="bread" data-name="مشكل لحوم" data-sizes="[[&quot;عادي&quot;, 145], [&quot;واش بيتزا&quot;, 170]]"><span class="row__txt"><span class="row__name">مشكل لحوم</span></span><div class="prices" style="--n:2"><span class="p">145</span><span class="p">170</span></div></button><button class="row reveal" data-c="bread" data-name="عيش فراخ" data-sizes="[[&quot;عادي&quot;, 130], [&quot;واش بيتزا&quot;, 170], [&quot;ويتش&quot;, 70], [&quot;ويتش جبنة&quot;, 80]]"><span class="row__txt"><span class="row__name">عيش فراخ</span></span><div class="prices" style="--n:4"><span class="p">130</span><span class="p">170</span><span class="p">70</span><span class="p">80</span></div></button></div></section>
+<section class="sec" id="sec-mahshi" data-sec="mahshi"><div class="sec__head reveal"><span class="sec__num">06</span><div><h2>المحاشي</h2><p>بالربع والنص والكيلو</p></div></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:3"><span>ربع</span><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="mahshi" data-name="ورق عنب" data-sizes="[[&quot;ربع&quot;, 95], [&quot;نص&quot;, 190], [&quot;كيلو&quot;, 360]]"><span class="row__txt"><span class="row__name">ورق عنب</span></span><div class="prices" style="--n:3"><span class="p">95</span><span class="p">190</span><span class="p">360</span></div></button><button class="row reveal" data-c="mahshi" data-name="ممبار" data-sizes="[[&quot;ربع&quot;, 95], [&quot;نص&quot;, 190], [&quot;كيلو&quot;, 360]]"><span class="row__txt"><span class="row__name">ممبار</span></span><div class="prices" style="--n:3"><span class="p">95</span><span class="p">190</span><span class="p">360</span></div></button><button class="row reveal" data-c="mahshi" data-name="محشي مشكل" data-sizes="[[&quot;ربع&quot;, 95], [&quot;نص&quot;, 190], [&quot;كيلو&quot;, 360]]"><span class="row__txt"><span class="row__name">محشي مشكل</span></span><div class="prices" style="--n:3"><span class="p">95</span><span class="p">190</span><span class="p">360</span></div></button><button class="row reveal" data-c="mahshi" data-name="كرنب (موسمي)" data-sizes="[[&quot;ربع&quot;, 95], [&quot;نص&quot;, 190], [&quot;كيلو&quot;, 360]]"><span class="row__txt"><span class="row__name">كرنب (موسمي)</span><span class="row__desc">في الموسم بس</span></span><div class="prices" style="--n:3"><span class="p">95</span><span class="p">190</span><span class="p">360</span></div></button></div></section>
+<section class="sec" id="sec-appetizers" data-sec="appetizers"><div class="sec__head reveal"><span class="sec__num">07</span><div><h2>المقبلات</h2><p>قبل المشاوي</p></div></div><div class="feat"><button class="feat__card reveal" data-c="appetizers" data-name="خضار سوتيه أو مشوي" data-sizes="80"><span class="feat__media"><img src="img-veg.webp" width="480" height="360" alt="خضار سوتيه أو مشوي" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">خضار سوتيه أو مشوي</span><span class="feat__row"><span class="feat__price">80 <i>ج</i></span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:2"><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="appetizers" data-name="صينية جلاش رول باللحمة المفرومة" data-sizes="[[&quot;نص&quot;, 125], [&quot;كيلو&quot;, 225]]"><span class="row__txt"><span class="row__name">صينية جلاش رول باللحمة المفرومة</span></span><div class="prices" style="--n:2"><span class="p">125</span><span class="p">225</span></div></button><button class="row reveal" data-c="appetizers" data-name="رقاق شرقي" data-sizes="[[&quot;نص&quot;, 125], [&quot;كيلو&quot;, 225]]"><span class="row__txt"><span class="row__name">رقاق شرقي</span></span><div class="prices" style="--n:2"><span class="p">125</span><span class="p">225</span></div></button><button class="row reveal" data-c="appetizers" data-name="طبق مقبلات مشكل" data-sizes="[[&quot;نص&quot;, 215], [&quot;كيلو&quot;, 425]]"><span class="row__txt"><span class="row__name">طبق مقبلات مشكل</span></span><div class="prices" style="--n:2"><span class="p">215</span><span class="p">425</span></div></button><button class="row reveal" data-c="appetizers" data-name="باكت بطاطس" data-sizes="25"><span class="row__txt"><span class="row__name">باكت بطاطس</span></span><div class="prices prices--one"><span class="p">25</span></div></button><button class="row reveal" data-c="appetizers" data-name="سمبوسك لحمة" data-sizes="[[&quot;ربع&quot;, 100], [&quot;نص&quot;, 200], [&quot;كيلو&quot;, 400]]"><span class="row__txt"><span class="row__name">سمبوسك لحمة</span></span><div class="prices" style="--n:3"><span class="p">100</span><span class="p">200</span><span class="p">400</span></div></button><button class="row reveal" data-c="appetizers" data-name="سمبوسك بسطرمة" data-sizes="[[&quot;ربع&quot;, 110], [&quot;نص&quot;, 210], [&quot;كيلو&quot;, 410]]"><span class="row__txt"><span class="row__name">سمبوسك بسطرمة</span></span><div class="prices" style="--n:3"><span class="p">110</span><span class="p">210</span><span class="p">410</span></div></button><button class="row reveal" data-c="appetizers" data-name="سمبوسك جبنة" data-sizes="[[&quot;ربع&quot;, 85], [&quot;نص&quot;, 160], [&quot;كيلو&quot;, 300]]"><span class="row__txt"><span class="row__name">سمبوسك جبنة</span></span><div class="prices" style="--n:3"><span class="p">85</span><span class="p">160</span><span class="p">300</span></div></button></div></section>
+<section class="sec" id="sec-soups" data-sec="soups"><div class="sec__head reveal"><span class="sec__num">08</span><div><h2>الشوربة</h2><p>طازة كل يوم</p></div></div><div class="feat"><button class="feat__card reveal" data-c="soups" data-name="شوربة لسان عصفور" data-sizes="45"><span class="feat__media"><img src="img-soup-orzo.webp" width="480" height="360" alt="شوربة لسان عصفور" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">شوربة لسان عصفور</span><span class="feat__row"><span class="feat__price">45 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="soups" data-name="شوربة فراخ بالكريمة والمشروم" data-sizes="100"><span class="feat__media"><img src="img-soup-cream.webp" width="480" height="360" alt="شوربة فراخ بالكريمة والمشروم" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">شوربة فراخ بالكريمة والمشروم</span><span class="feat__row"><span class="feat__price">100 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="soups" data-name="شوربة خضار بالشعرية" data-sizes="65"><span class="feat__media"><img src="img-soup-veg.webp" width="480" height="360" alt="شوربة خضار بالشعرية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">شوربة خضار بالشعرية</span><span class="feat__row"><span class="feat__price">65 <i>ج</i></span></span></span></button></div><div class="list"><button class="row reveal" data-c="soups" data-name="شوربة حمام" data-sizes="135"><span class="row__txt"><span class="row__name">شوربة حمام</span></span><div class="prices prices--one"><span class="p">135</span></div></button></div></section>
+<section class="sec" id="sec-rice" data-sec="rice"><div class="sec__head reveal"><span class="sec__num">09</span><div><h2>الأرز والمكرونة</h2><p>جنب المشاوي</p></div></div><div class="feat"><button class="feat__card reveal" data-c="rice" data-name="أرز خلطة" data-sizes="40"><span class="feat__media"><img src="img-rice.webp" width="480" height="360" alt="أرز خلطة" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">أرز خلطة</span><span class="feat__row"><span class="feat__price">40 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="rice" data-name="مكرونة فرن بشاميل" data-sizes="140"><span class="feat__media"><img src="img-pasta.webp" width="480" height="360" alt="مكرونة فرن بشاميل" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">مكرونة فرن بشاميل</span><span class="feat__row"><span class="feat__price">140 <i>ج</i></span></span></span></button></div><div class="listhead"><span>الصنف</span><div class="legend" style="--n:3"><span>ربع</span><span>نص</span><span>كيلو</span></div></div><div class="list"><button class="row reveal" data-c="rice" data-name="أرز معمر ساده" data-sizes="90"><span class="row__txt"><span class="row__name">أرز معمر ساده</span></span><div class="prices prices--one"><span class="p">90</span></div></button><button class="row reveal" data-c="rice" data-name="أرز معمر باللحمة" data-sizes="180"><span class="row__txt"><span class="row__name">أرز معمر باللحمة</span></span><div class="prices prices--one"><span class="p">180</span></div></button><button class="row reveal" data-c="rice" data-name="أرز أبيض ساده أو بالشعرية" data-sizes="40"><span class="row__txt"><span class="row__name">أرز أبيض ساده أو بالشعرية</span></span><div class="prices prices--one"><span class="p">40</span></div></button><button class="row reveal" data-c="rice" data-name="برام شعرية بالمكسرات" data-sizes="75"><span class="row__txt"><span class="row__name">برام شعرية بالمكسرات</span></span><div class="prices prices--one"><span class="p">75</span></div></button><button class="row reveal" data-c="rice" data-name="مكبكة سادة" data-sizes="70"><span class="row__txt"><span class="row__name">مكبكة سادة</span></span><div class="prices prices--one"><span class="p">70</span></div></button><button class="row reveal" data-c="rice" data-name="مكبكة لحم شمبري" data-sizes="[[&quot;ربع&quot;, 300], [&quot;نص&quot;, 550], [&quot;كيلو&quot;, 1100]]"><span class="row__txt"><span class="row__name">مكبكة لحم شمبري</span></span><div class="prices" style="--n:3"><span class="p">300</span><span class="p">550</span><span class="p">1٬100</span></div></button><button class="row reveal" data-c="rice" data-name="مكبكة لحم ضاني" data-sizes="[[&quot;ربع&quot;, 330], [&quot;نص&quot;, 600], [&quot;كيلو&quot;, 1200]]"><span class="row__txt"><span class="row__name">مكبكة لحم ضاني</span></span><div class="prices" style="--n:3"><span class="p">330</span><span class="p">600</span><span class="p">1٬200</span></div></button></div></section>
+<section class="sec" id="sec-salads" data-sec="salads"><div class="sec__head reveal"><span class="sec__num">10</span><div><h2>سلطات</h2><p>مع كل طبق</p></div></div><div class="feat"><button class="feat__card reveal" data-c="salads" data-name="طحينة" data-sizes="20"><span class="feat__media"><img src="img-baba.webp" width="480" height="360" alt="طحينة" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">طحينة</span><span class="feat__row"><span class="feat__price">20 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="salads" data-name="بابا غنوج" data-sizes="25"><span class="feat__media"><img src="img-toum.webp" width="480" height="360" alt="بابا غنوج" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">بابا غنوج</span><span class="feat__row"><span class="feat__price">25 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="salads" data-name="ثومية" data-sizes="20"><span class="feat__media"><img src="img-salad-green.webp" width="480" height="360" alt="ثومية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">ثومية</span><span class="feat__row"><span class="feat__price">20 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="salads" data-name="سلطة خضراء" data-sizes="20"><span class="feat__media"><img src="img-pickles.webp" width="480" height="360" alt="سلطة خضراء" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">سلطة خضراء</span><span class="feat__row"><span class="feat__price">20 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="salads" data-name="سلطة حاتي" data-sizes="25"><span class="feat__media"><img src="img-tandoori.webp" width="480" height="360" alt="سلطة حاتي" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">سلطة حاتي</span><span class="feat__row"><span class="feat__price">25 <i>ج</i></span></span></span></button></div><div class="list"><button class="row reveal" data-c="salads" data-name="مخلل مشكل" data-sizes="20"><span class="row__txt"><span class="row__name">مخلل مشكل</span></span><div class="prices prices--one"><span class="p">20</span></div></button><button class="row reveal" data-c="salads" data-name="فلفل أبو قلب جامد" data-sizes="20"><span class="row__txt"><span class="row__name">فلفل أبو قلب جامد</span></span><div class="prices prices--one"><span class="p">20</span></div></button><button class="row reveal" data-c="salads" data-name="صوص رانش" data-sizes="25"><span class="row__txt"><span class="row__name">صوص رانش</span></span><div class="prices prices--one"><span class="p">25</span></div></button><button class="row reveal" data-c="salads" data-name="جبنة قديمة" data-sizes="25"><span class="row__txt"><span class="row__name">جبنة قديمة</span></span><div class="prices prices--one"><span class="p">25</span></div></button><button class="row reveal" data-c="salads" data-name="كولو سلو" data-sizes="25"><span class="row__txt"><span class="row__name">كولو سلو</span></span><div class="prices prices--one"><span class="p">25</span></div></button></div></section>
+<section class="sec" id="sec-extras" data-sec="extras"><div class="sec__head reveal"><span class="sec__num">11</span><div><h2>أضافات</h2></div></div><div class="feat"><button class="feat__card reveal" data-c="extras" data-name="مياه معدنية" data-sizes="10"><span class="feat__media"><img src="img-pepsi.webp" width="480" height="360" alt="مياه معدنية" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">مياه معدنية</span><span class="feat__row"><span class="feat__price">10 <i>ج</i></span></span></span></button></div><div class="list"><button class="row reveal" data-c="extras" data-name="إضافة مكسرات" data-sizes="20"><span class="row__txt"><span class="row__name">إضافة مكسرات</span></span><div class="prices prices--one"><span class="p">20</span></div></button><button class="row reveal" data-c="extras" data-name="عيش (٥ أرغفة)" data-sizes="20"><span class="row__txt"><span class="row__name">عيش (٥ أرغفة)</span></span><div class="prices prices--one"><span class="p">20</span></div></button><button class="row reveal" data-c="extras" data-name="بيبسي / ٧ أب" data-sizes="25"><span class="row__txt"><span class="row__name">بيبسي / ٧ أب</span></span><div class="prices prices--one"><span class="p">25</span></div></button></div></section>
+<section class="sec" id="sec-kids" data-sec="kids"><div class="sec__head reveal"><span class="sec__num">12</span><div><h2>وجبات الأطفال</h2><p>بالعبة</p></div></div><div class="feat"><button class="feat__card reveal" data-c="kids" data-name="وجبة كفتة أطفال" data-sizes="120"><span class="feat__media"><img src="img-kids-kofta.webp" width="480" height="360" alt="وجبة كفتة أطفال" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">وجبة كفتة أطفال</span><span class="feat__desc">كفتة ورز وبطاطس ولعبة</span><span class="feat__row"><span class="feat__price">120 <i>ج</i></span></span></span></button><button class="feat__card reveal" data-c="kids" data-name="وجبة شيش أطفال" data-sizes="140"><span class="feat__media"><img src="img-kids-shish.webp" width="480" height="360" alt="وجبة شيش أطفال" loading="lazy" decoding="async"></span><span class="feat__body"><span class="feat__name">وجبة شيش أطفال</span><span class="feat__desc">شيش ورز وبطاطس ولعبة</span><span class="feat__row"><span class="feat__price">140 <i>ج</i></span></span></span></button></div></section>
+    </div>
+    <p class="empty" id="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <section class="notes">
+    <div class="notes__card reveal">
+      <h2>قبل ما تطلب</h2>
+      <ul>
+        <li>الأسعار من منيو المطعم المطبوع، وبتتغير مع الوقت — أكّد السعر مع الفرع وقت الطلب.</li>
+        <li>مواعيد العمل ومناطق التوصيل والحد الأدنى للطلب بيانات تجريبية لحد ما المطعم يأكدها.</li>
+        <li>الطلب من الموقع بيتبعت على واتساب الفرع برقم الطلب، والمطعم يأكد معاك.</li>
+        <li>الصور لأطباق المطعم نفسه، والشكل النهائي ممكن يختلف بسيط.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot__brand">
+      <span class="brand__mark" aria-hidden="true">ع</span>
+      <strong>عم عيسى</strong>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h4>الفروع</h4>
+        <p>السيوف — دوار السيوف، أمام المطافي</p>
+        <p>جرين بلازا — سموحة، الدور الأول</p>
+      </div>
+      <div>
+        <h4>كلمنا</h4>
+        <p><a href="tel:01204961111">01204961111</a></p>
+        <p><a href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a></p>
+        <p>يومياً ١٠ ص — ١٢ م</p>
+      </div>
+    </div>
+    <p class="foot__preview" dir="ltr">Unofficial preview</p>
+    <p class="credit"><span>Designed &amp; developed by</span> <a href="https://wa.me/201555380638" target="_blank" rel="noopener" aria-label="Tarek Hossam على واتساب">Tarek Hossam</a></p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <span class="cartbar__n" id="cartbarN">0</span>
+  <span class="cartbar__go">السلة</span>
+  <span class="cartbar__t" id="cartbarT">0 ج</span>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="panel" id="itemPanel" role="dialog" aria-modal="true" aria-labelledby="itemTitle" hidden>
+  <div class="panel__grab"></div>
+  <div class="panel__body">
+    <h3 id="itemTitle">—</h3>
+    <p class="panel__sub" id="itemDesc"></p>
+    <div class="opts" id="itemOpts" role="group" aria-label="الحجم"></div>
+    <div class="qty">
+      <button type="button" id="qMinus" aria-label="أقل">−</button>
+      <output id="qVal">1</output>
+      <button type="button" id="qPlus" aria-label="أكتر">+</button>
+    </div>
+  </div>
+  <div class="panel__foot">
+    <div class="panel__cta">
+      <span class="panel__total"><small>الإجمالي</small><span id="itemTotal">0 ج</span></span>
+      <button class="btn btn--solid" id="itemAdd" type="button">ضيف للسلة</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="panel__grab"></div>
+  <div class="panel__body">
+    <h3 id="cartTitle">السلة</h3>
+    <p class="panel__sub" id="cartBranch">—</p>
+    <div id="cartItems"></div>
+  </div>
+  <div class="panel__foot">
+    <div class="panel__cta">
+      <span class="panel__total"><small>الإجمالي</small><span id="cartTotal">0 ج</span></span>
+      <a class="btn btn--solid" id="cartSend" href="#">أرسل الطلب واتساب</a>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "name": "عم عيسى",
+ "alternateName": "3am Essa",
+ "servesCuisine": [
+  "مشويات",
+  "مصري"
+ ],
+ "telephone": "+20120496111",
+ "priceRange": "EGP",
+ "address": [
+  {
+   "@type": "PostalAddress",
+   "streetAddress": "دوار السيوف — أمام المطافي — عمارات الإسكندرية ١",
+   "addressLocality": "الإسكندرية",
+   "addressCountry": "EG"
+  },
+  {
+   "@type": "PostalAddress",
+   "streetAddress": "سموحة — مول جرين بلازا، الدور الأول",
+   "addressLocality": "الإسكندرية",
+   "addressCountry": "EG"
+  }
+ ]
+}</script>
+<script src="app.js" defer></script>
+</body>
+  </html>
