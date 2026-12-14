@@ -255,5 +255,50 @@
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
   }
 
+
+  /* ---------- the sharp window over the blurred grill ---------- */
+  (function(){
+    var root = document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var target = 268, lr = 0, mx = 50, my = 44, tx = 50, ty = 44, dragging = false, t0 = performance.now(), start = null;
+    function frame(ts){
+      if(start === null) start = ts;
+      var p = Math.min((ts - start) / 1500, 1), e = 1 - Math.pow(1 - p, 3);
+      lr = target * e;
+      root.style.setProperty("--lr", lr.toFixed(1) + "px");
+      if(p < 1) requestAnimationFrame(frame); else loop(ts);
+    }
+    function loop(ts){
+      if(!dragging && !reduce){
+        var idle = (ts - t0) / 1000;
+        tx = 50 + Math.sin(idle * 0.35) * 15;
+        ty = 44 + Math.cos(idle * 0.27) * 8;
+      }
+      mx += (tx - mx) * 0.09; my += (ty - my) * 0.09;
+      root.style.setProperty("--mx", mx.toFixed(2) + "%");
+      root.style.setProperty("--my", my.toFixed(2) + "%");
+      requestAnimationFrame(loop);
+    }
+    function move(x, y){
+      var r = document.documentElement.getBoundingClientRect();
+      tx = ((x - r.left) / r.width) * 100;
+      ty = ((y - r.top) / r.height) * 100;
+    }
+    if(reduce){
+      root.style.setProperty("--lr", target + "px");
+      root.style.setProperty("--mx", "50%");
+      root.style.setProperty("--my", "44%");
+      return;
+    }
+    requestAnimationFrame(frame);
+    document.addEventListener("pointermove", function(e){ dragging = true; move(e.clientX, e.clientY); }, {passive:true});
+    document.addEventListener("pointerdown", function(e){ dragging = true; move(e.clientX, e.clientY); }, {passive:true});
+    document.addEventListener("pointerup", function(){ setTimeout(function(){ dragging = false; }, 2200); }, {passive:true});
+    document.addEventListener("touchmove", function(e){
+      if(e.touches && e.touches[0]){ dragging = true; move(e.touches[0].clientX, e.touches[0].clientY); }
+    }, {passive:true});
+    document.addEventListener("touchend", function(){ setTimeout(function(){ dragging = false; }, 2200); }, {passive:true});
+  })();
+
   paintCart();
 })();
