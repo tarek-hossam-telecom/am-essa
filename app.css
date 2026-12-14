@@ -173,6 +173,16 @@ p{margin:0}
 .marq span::after{content:"◆";font-size:7px;color:var(--ember);vertical-align:middle;margin-inline-start:17px}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .torn{display:block;width:100%;height:20px;margin-bottom:-1px;position:relative;z-index:2}
+@media(min-width:900px){
+  .hero__inner{max-width:780px}
+  .seal{width:112px;height:112px;margin-bottom:18px}
+  .wordmark{font-size:clamp(6rem,10.5vw,9.5rem)}
+  .lede{font-size:17px;max-width:34ch}
+  .cta{max-width:420px}
+  .btn{padding:16px 22px;font-size:15.5px}
+  .hint{font-size:11.5px}
+  .marq span{font-size:17px}
+}
 
 /* ---------- story ---------- */
 .story{position:relative;max-width:620px;margin:0 auto;padding:18px 22px 8px;text-align:center}
@@ -377,4 +387,4 @@ footer{background:linear-gradient(180deg,var(--coal2),#070403);color:rgba(244,23
   .sparks i,.smoke,.bg img,.marq__t,.seal__ring,.flash{animation:none}
   .seal,.eyebrow,.wordmark,.rule,.lede,.status,.cta,.branchpick,.hint{animation:none}
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
-         }
+}
