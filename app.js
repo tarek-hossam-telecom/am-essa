@@ -260,7 +260,7 @@
   (function(){
     var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var target = 268, lr = 0, mx = 50, my = 44, tx = 50, ty = 44, dragging = false, t0 = performance.now(), start = null;
+    var target = (window.innerWidth > 900 ? 380 : 268), lr = 0, mx = 50, my = 44, tx = 50, ty = 44, dragging = false, t0 = performance.now(), start = null;
     function frame(ts){
       if(start === null) start = ts;
       var p = Math.min((ts - start) / 1500, 1), e = 1 - Math.pow(1 - p, 3);
