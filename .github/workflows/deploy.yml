@@ -18,48 +18,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch dish photos (the restaurant's own photos)
+      - name: Fetch the restaurant's own photos
         run: |
           set -euo pipefail
           dl () {
-            curl -fsSL --retry 4 --retry-delay 2 -A 'Mozilla/5.0' "$1" -o "img-$2.webp"
-            sz=$(stat -c%s "img-$2.webp"); echo "img-$2.webp ${sz}b"; test "$sz" -gt 2000
+            curl -fsSL --retry 4 --retry-delay 2 -A 'Mozilla/5.0' "$1" -o "$2"
+            sz=$(stat -c%s "$2"); echo "$2 ${sz}b"; test "$sz" -gt 2000
           }
-          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=1200' -o hero.webp
-          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=900' -o hero2.webp
-          curl -fsSL --retry 4 -A 'Mozilla/5.0' 'https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/2887ca31-8bac-4fa2-8de1-2de830fa9cc0.jpg' -o logo.jpg
-          test -s hero.webp && test -s logo.jpg
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=400' kofta
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/6103FC292E02839A5EF110047FE8499E?width=400' chicken-kofta
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=400' kebab
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/EB7BC7750205DE186A912968E23DCBD3?width=400' tarb
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/D8AD1FE9FD22ED2C1070057A83E688DC?width=400' sujuk
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/346085030A278C49056AB841798B516F?width=400' pigeon
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/AD7A15E1D977F2F7E533560AAD1221A4?width=400' mosahab
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/C5476BB2C55FAC0F9958295E1BA91957?width=400' stuffed-chicken
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/7A74E1CA74B31C354090405B636E209D?width=400' duck
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/DE82691AE7D836B3206DA36AA55B786D?width=400' cheese
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/1A49CF94FA6B2C7849B0DFA597D5E24C?width=400' veg
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/E3EAF5CEE966E4B0BC136A391DD20698?width=400' soup-orzo
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/EFB1A3D8A4767298F8120AB13A20B899?width=400' soup-cream
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/B3069C77FB7CA7BBDFB54CAE8F374A51?width=400' soup-veg
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/A63E020A69BF5C98FEF77185B0FF9C6F?width=400' rice
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/59641BF220930469D93DB66D8020176E?width=400' pasta
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/2B578FAB7DCCB941707FF831F0890AB0?width=400' baba
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/5D65E0E6BBCEA59733D9325958454645?width=400' toum
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/7058FB509E0C6947CF04A7A7B6D1CA89?width=400' salad-green
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/0B2B25FF9BFAA2567515D47D13EAB47D?width=400' pickles
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/35A938C8F79AF7F28CE7D1CEA0680321?width=400' tandoori
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/3C569E021DED7E4CD54531B74DA7F217?width=400' pepsi
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/E168DE542D951B03A5BAADFA53DAEC14?width=400' kids-kofta
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/387073907CBDA10338F97DD4F7A07C11?width=400' kids-shish
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/FB83236E353D007F4528B9155E2F1489?width=400' mixed-grill
+          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=800' hero.webp
+          dl 'https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/2887ca31-8bac-4fa2-8de1-2de830fa9cc0.jpg' logo.jpg
+          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=320' img-kofta.webp
+          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=320' img-kebab.webp
+          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/AD7A15E1D977F2F7E533560AAD1221A4?width=320' img-mosahab.webp
+          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/EB7BC7750205DE186A912968E23DCBD3?width=320' img-tarb.webp
+          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/FB83236E353D007F4528B9155E2F1489?width=320' img-mixed-grill.webp
+          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/346085030A278C49056AB841798B516F?width=320' img-pigeon.webp
       - name: Build site folder
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           mkdir -p _site
-          cp index.html preview.html app.css app.js menu.json manifest.json sw.js icon.svg logo.jpg hero.webp hero2.webp img-*.webp _site/
+          cp index.html manifest.json icon.svg logo.jpg hero.webp img-*.webp _site/
           rsvg-convert -w 192 -h 192 icon.svg -o _site/icon-192.png
           rsvg-convert -w 512 -h 512 icon.svg -o _site/icon-512.png
           ls -la _site
