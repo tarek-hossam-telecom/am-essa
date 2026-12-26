@@ -1,4 +1,4 @@
-var C='ameesa2-v1';
+var C='ameesa4-v1';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','site.css','site.js','hero-900.webp','logo.webp']);}).then(function(){return self.skipWaiting();}));
 });
