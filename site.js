@@ -103,6 +103,7 @@ function paintCartUI(){
   lastCount = n;
   $('#bdg').textContent = n; $('#bdg').classList.toggle('on', n>0);
   $('#cartbar').classList.toggle('on', n>0);
+  document.body.classList.toggle('has-cart', n>0);
   $('#cbN').textContent = n;
   $('#cbTx').textContent = n ? money(sum)+' · '+n+' صنف' : 'شوف طلبك';
   $('#cTot').textContent = money(sum);

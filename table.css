@@ -355,3 +355,7 @@ footer.wrap{position:relative;z-index:1}
 .cartbar{transition:transform .36s var(--confident)!important}
 #menu.swap{animation:swap .24s var(--ease-out)}
 .pop{animation:pop .34s var(--confident)}
+
+/* toast must clear the cart bar while it is up (mobile bar sits at 100px + 56px tall) */
+body.has-cart #toast{bottom:calc(168px + env(safe-area-inset-bottom))!important}
+@media (min-width:900px){body.has-cart #toast{bottom:104px!important}}
