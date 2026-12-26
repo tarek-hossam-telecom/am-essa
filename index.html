@@ -133,6 +133,32 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .sg a{color:var(--gold);text-decoration:none;font-weight:800}
 .tr{font-size:8.5px;color:rgba(249,239,219,.44);margin-top:2px}
 
+/* ---------- info sheet ---------- */
+.top .pill.tel{font-size:10.5px;letter-spacing:.02em;direction:ltr;color:var(--cream);text-decoration:none}
+.top .pill.wa{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.55);color:#bff5d3;font-weight:900}
+#allBtn{display:none}
+.fnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.fnav button{font-size:9.5px;font-weight:800;color:var(--gold2);border-bottom:1px dotted rgba(232,192,122,.45);padding-bottom:1px}
+.sheet.info .ibody{overflow-y:auto;padding:2px 14px 12px}
+.isec{border-top:1px solid rgba(232,192,122,.18);padding:9px 0 4px}
+.isec:first-child{border-top:0}
+.isec h3{font-size:13px;font-weight:900;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.isec h3 em{font-style:normal;font-size:8.5px;font-weight:800;color:var(--ink);background:var(--gold);border-radius:20px;padding:1px 6px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;align-items:center;gap:8px;font-size:11.5px;color:rgba(249,239,219,.92);line-height:1.35}
+.steps b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:900}
+.brc{border:1px solid rgba(232,192,122,.26);border-radius:11px;padding:8px 10px;margin-bottom:7px;background:rgba(0,0,0,.18)}
+.brc b{display:block;font-size:12px;font-weight:900;color:var(--cream)}
+.brc span{display:block;font-size:10.5px;color:rgba(249,239,219,.72);margin-top:2px;line-height:1.4}
+.brow{display:flex;gap:7px;margin-top:7px}
+.btn2{flex:1;height:32px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:900;text-decoration:none;
+  background:rgba(0,0,0,.3);border:1px solid rgba(232,192,122,.4);color:var(--cream)}
+.btn2.wa{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.55);color:#c9f7db}
+.irow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:rgba(249,239,219,.9);padding:3px 0}
+.irow a{color:var(--cream);text-decoration:none;font-weight:900;direction:ltr}
+.irow.trial{color:rgba(249,239,219,.62);font-size:10.5px}
+.slog{font-size:12px;line-height:1.5;color:rgba(249,239,219,.9)}
+
 /* ---------- cart sheet ---------- */
 .scrim{position:fixed;inset:0;z-index:20;background:rgba(20,4,2,.62);opacity:0;pointer-events:none;transition:opacity .24s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -223,6 +249,15 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .sheet .fine{font-size:12px}
   .empty{font-size:15px}
 }
+@media (max-width:560px){
+  .top{flex-wrap:wrap;row-gap:5px}
+  .brand{flex:1 1 auto}
+  .tl{flex:1 1 100%;order:3;justify-content:space-between;gap:5px}
+  .tl .pill{flex:1 1 0;justify-content:center;padding:0 4px;min-width:0;overflow:hidden}
+  .pill.tel{font-size:9px;letter-spacing:0}
+  .pill.wa{font-size:11px}
+  #cartBtn span:first-child{font-size:10.5px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
@@ -243,6 +278,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <header class="top">
     <div class="tl">
       <button class="pill gold" id="cartBtn"><span>طبق فاضي</span><span class="n" id="cn">0</span></button>
+      <a class="pill wa" id="waTop" href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a>
+      <a class="pill tel" href="tel:01204961111">01204961111</a>
+      <button class="pill" id="infoBtn">المطعم</button>
       <button class="pill" id="allBtn">السفرة كاملة</button>
     </div>
     <div class="brand">
@@ -274,11 +312,53 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
       <span class="pv">Unofficial preview</span>
       <span class="sg">Designed &amp; developed by <a href="https://wa.me/201555380638" target="_blank" rel="noopener">Tarek Hossam</a></span>
     </div>
+    <div class="fnav"><button id="infoBtn2">كيف أطلب · الفروع · التواصل</button></div>
     <div class="tr">الأسعار من منيو المطعم المطبوع · المواعيد والتوصيل والحد الأدنى بيانات تجريبية · صور الأطباق توضيحية</div>
   </footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
+<section class="sheet info" id="infoSheet" aria-hidden="true">
+  <div class="hd"><b>بطاقة المطعم</b><button id="infoX" aria-label="إغلاق">×</button></div>
+  <div class="ibody">
+    <div class="isec">
+      <h3>كيف أطلب</h3>
+      <ol class="steps">
+        <li><b>1</b><span>دوس على الطبق اللي عاجبك، هيكبر ويطلع اسمه وسعره.</span></li>
+        <li><b>2</b><span>اختار الحجم واضغط «ضيفه للطلب».</span></li>
+        <li><b>3</b><span>افتح «طبق فاضي» واضغط «اطلب على واتساب» — الطلب بيوصل للمطعم على طول.</span></li>
+      </ol>
+    </div>
+    <div class="isec">
+      <h3>الفرعين</h3>
+      <div class="brc"><b>فرع السيوف</b><span>دوار السيوف — أمام المطافي، عمارات الإسكندرية ١</span>
+        <div class="brow"><a class="btn2" href="tel:01204961111">اتصل</a><a class="btn2 wa" href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a></div></div>
+      <div class="brc"><b>فرع جرين بلازا</b><span>سموحة — مول جرين بلازا، الدور الأول</span>
+        <div class="brow"><a class="btn2" href="tel:01204961111">اتصل</a><a class="btn2 wa" href="https://wa.me/20120496111" target="_blank" rel="noopener">واتساب</a></div></div>
+    </div>
+    <div class="isec">
+      <h3>الأرقام والتواصل</h3>
+      <div class="irow"><span>تليفون</span><a href="tel:01204961111">01204961111</a></div>
+      <div class="irow"><span>واتساب الطلبات</span><a href="https://wa.me/20120496111" target="_blank" rel="noopener">0120 496 1111</a></div>
+      <div class="irow trial"><span>فيسبوك / إنستجرام</span><span>يتضاف بعد تأكيد المطعم · تجريبي</span></div>
+    </div>
+    <div class="isec">
+      <h3>المواعيد <em>تجريبي</em></h3>
+      <div class="irow"><span>يومياً</span><span>١٠ ص — ١٢ م</span></div>
+    </div>
+    <div class="isec">
+      <h3>التوصيل <em>تجريبي</em></h3>
+      <div class="irow"><span>المناطق</span><span>السيوف · سموحة · العجمي</span></div>
+      <div class="irow"><span>الحد الأدنى</span><span>١٥٠ ج</span></div>
+      <div class="irow"><span>رسوم التوصيل</span><span>٢٥ ج</span></div>
+    </div>
+    <div class="isec">
+      <h3>الشعار <em>تجريبي</em></h3>
+      <div class="slog">كفتة تتشكّل بالإيد على الفحم — من الحيطة للطبق.</div>
+    </div>
+    <div class="fine">دي معاينة غير رسمية. الأرقام والمواعيد والتوصيل الرسمية بتتأكد من المطعم نفسه.</div>
+  </div>
+</section>
 <section class="sheet" id="cartSheet" aria-hidden="true">
   <div class="hd"><b>طبقك</b><button id="cartX" aria-label="إغلاق">×</button></div>
   <div class="lines" id="cartBody"></div>
@@ -533,6 +613,12 @@ function paintCart(){
 }
 function openCart(){ cartSheet.classList.add('on'); cartSheet.setAttribute('aria-hidden','false'); scrim.classList.add('on'); paintCart(); }
 function closeCart(){ cartSheet.classList.remove('on'); cartSheet.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); }
+function openInfo(){ document.getElementById('infoSheet').classList.add('on'); document.getElementById('scrim').classList.add('on'); }
+function closeInfo(){ document.getElementById('infoSheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
+document.getElementById('infoBtn').addEventListener('click',openInfo);
+document.getElementById('infoBtn2').addEventListener('click',openInfo);
+document.getElementById('infoX').addEventListener('click',closeInfo);
+document.getElementById('scrim').addEventListener('click',closeInfo);
 document.getElementById('cartBtn').addEventListener('click',openCart);
 document.getElementById('cartX').addEventListener('click',closeCart);
 scrim.addEventListener('click',closeCart);
