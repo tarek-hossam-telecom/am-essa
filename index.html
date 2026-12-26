@@ -1,123 +1,579 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عم عيسى — منيو المشويات على الفحم</title>
-<meta name="description" content="منيو عم عيسى: مشويات على الفحم، اسكندراني، سندوتشات ومحاشي — فرع السيوف وفرع جرين بلازا. الأسعار من منيو المطعم، والطلب على واتساب.">
-<meta name="theme-color" content="#0c0a09">
+<meta name="theme-color" content="#3d0a05">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preload" as="font" type="font/woff2" href="disp.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="cairo-sub.woff2" crossorigin>
-<link rel="preload" as="image" href="hero-900.webp" fetchpriority="high">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="table.css">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:cairo;src:url(cairo-sub.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:disp;src:url(disp.woff2) format('woff2');font-display:swap}
+:root{
+  --red:#8e1b12;--red2:#5d0f08;--gold:#f0c25a;--gold2:#e8c07a;--cream:#f9efdb;--ink:#2a0a06;
+  --cam:cubic-bezier(.22,.86,.24,1);
+  --sab:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#3d0a05}
+body{font-family:cairo,system-ui,sans-serif;color:var(--cream);direction:rtl;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#app{position:relative;height:100dvh;display:flex;flex-direction:column;
+  background:radial-gradient(130% 95% at 50% -10%,#a82a1e 0%,#8a1810 38%,#5d0f08 72%,#3d0a05 100%)}
+#app .weave{position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 1px,transparent 1px 5px),
+             repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),
+             linear-gradient(107deg,transparent 30%,rgba(0,0,0,.16) 40%,rgba(255,255,255,.05) 45%,transparent 50%,
+               transparent 63%,rgba(0,0,0,.13) 71%,rgba(255,255,255,.04) 76%,transparent 82%),
+             radial-gradient(85% 46% at 50% -6%,rgba(255,186,120,.13),rgba(255,186,120,0) 72%)}
+#app .vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(0,0,0,.42) 100%)}
+
+/* ---------- top ---------- */
+.top{position:relative;z-index:6;display:flex;align-items:center;gap:8px;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 4px}
+.brand{display:flex;align-items:center;gap:7px;flex:none}
+.brand img{width:34px;height:34px;border-radius:9px;background:#fff;object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.brand b{display:block;font-size:15px;font-weight:900;line-height:1;color:var(--cream)}
+.brand i{display:block;font-size:8px;letter-spacing:.18em;color:var(--gold2);font-style:normal;margin-top:2px}
+.pill{display:flex;align-items:center;gap:5px;height:34px;padding:0 9px;white-space:nowrap;border-radius:11px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(232,192,122,.32);font-size:11.5px;font-weight:800}
+.pill.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.pill b{font-size:12px}
+.pill .n{min-width:16px;height:16px;border-radius:6px;background:rgba(0,0,0,.22);display:grid;place-items:center;font-size:10px}
+.pill.gold .n{background:rgba(0,0,0,.16)}
+.tl{display:flex;gap:6px;flex:1;justify-content:flex-start;min-width:0}
+.band{position:relative;z-index:6;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Crect width='32' height='14' fill='%23620f08'/%3E%3Cpath d='M0 14 L8 2 L16 14Z' fill='%23e8c07a'/%3E%3Cpath d='M16 14 L24 2 L32 14Z' fill='%23f9efdb' fill-opacity='.9'/%3E%3Cpath d='M8 2 L11 7 L5 7Z' fill='%23620f08'/%3E%3Cpath d='M24 2 L27 7 L21 7Z' fill='%23620f08'/%3E%3C/svg%3E") repeat-x center/auto 13px;
+  box-shadow:0 1px 0 rgba(0,0,0,.35),0 -1px 0 rgba(0,0,0,.35)}
+
+/* ---------- stage / board ---------- */
+.stage{position:relative;flex:1;overflow:hidden;z-index:4;clip-path:inset(0 0 0 0)}
+.board{position:absolute;inset:0;transform-origin:0 0;transition:transform .58s var(--cam);will-change:transform}
+.pl{position:absolute;transform:translate(-50%,-50%);border-radius:50%;transition:opacity .3s,filter .3s;z-index:2}
+.pl .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#6d130c;
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 2px rgba(238,190,88,.9) inset,0 0 0 5px rgba(0,0,0,.14),0 0 0 6px rgba(232,192,122,.34)}
+.pl img{width:100%;height:100%;object-fit:cover;display:block}
+.pl .cap{transition:opacity .25s;position:absolute;left:19%;right:19%;bottom:6%;padding:3px 4px 4px;overflow:hidden;text-align:center;
+  border-radius:999px;background:radial-gradient(circle at 40% 22%,#fffdf7,#f7eeda 58%,#ecdfc6 100%);
+  box-shadow:0 2px 6px rgba(0,0,0,.45),0 0 0 1px rgba(214,164,64,.9) inset,0 0 0 2px rgba(0,0,0,.10)}
+.pl .cap b{display:block;font-size:1em;font-weight:800;color:#7d1710;line-height:1.1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pl .cap s{display:block;font-size:1.02em;font-weight:900;color:#a9761f;text-decoration:none;line-height:1.1;
+  margin-top:1px;padding-top:1px;border-top:1px solid rgba(160,110,30,.28)}
+/* drawn plate: name + price on the plate itself */
+.pl.draw .disc{background:
+   radial-gradient(circle at 40% 26%,#fffdf7 0 26%,#f7eeda 52%,#ecdfc6 76%,#e3d3b6 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 2px rgba(238,190,88,.9) inset,0 0 0 5px rgba(0,0,0,.14),0 0 0 6px rgba(232,192,122,.34)}
+.pl.draw .disc::before{content:'';position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(176,124,40,.72) 0 4deg,rgba(255,250,238,0) 4deg 9deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 81%,#000 81.5% 92%,transparent 92.5%);
+  mask:radial-gradient(circle,transparent 0 81%,#000 81.5% 92%,transparent 92.5%);opacity:.85}
+.pl.draw .disc::after{content:'';position:absolute;inset:9%;border-radius:50%;
+  border:1px solid rgba(174,120,34,.42);box-shadow:inset 0 0 12px rgba(150,110,40,.10)}
+.pl .in{position:absolute;inset:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.pl .in b{font-weight:800;color:var(--cream);line-height:1.14;font-size:11px;letter-spacing:-.2px;
+  text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.pl .in s{font-weight:900;color:var(--gold);text-decoration:none;font-size:12px;line-height:1.1;
+  margin-top:2px;padding-top:2px;border-top:1px solid rgba(232,192,122,.24);min-width:56%;letter-spacing:.2px}
+.pl.draw .in b{color:#7d1710;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.pl.draw .in s{color:#a9761f;border-top-color:rgba(160,110,30,.32)}
+.stage.zoom .pl{opacity:.14;filter:saturate(.5) blur(1px)}
+.stage.zoom .pl.act{opacity:1;filter:none;z-index:9}
+
+/* detail panel (comes in behind the zoomed plate) */
+.detail{position:absolute;z-index:8;top:11%;inset-inline-start:10px;width:min(44%,176px);text-align:right;
+  opacity:0;transform:translateX(14px);pointer-events:none;transition:opacity .26s ease .1s,transform .4s var(--cam)}
+.stage.zoom .detail{opacity:1;transform:none;pointer-events:auto}
+.stage.zoom .pl.act .cap{opacity:0}
+.detail h2{font-family:disp;font-size:23px;line-height:1.08;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.detail .sub{font-size:10.5px;color:rgba(249,239,219,.72);margin-top:3px}
+.detail .price{font-size:30px;font-weight:900;color:#fff;line-height:1.05;margin-top:6px;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.detail .price s{font-size:13px;font-weight:700;color:var(--gold2);text-decoration:none;margin-inline-start:3px}
+.detail .sizes{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;margin-top:8px}
+.sz{border:1px solid rgba(232,192,122,.45);background:rgba(0,0,0,.3);border-radius:9px;padding:4px 7px;font-size:10.5px;font-weight:800;line-height:1.15}
+.sz i{display:block;font-size:9.5px;color:var(--gold2);font-style:normal}
+.sz.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.sz.on i{color:#7a3a12}
+.add{width:100%;height:40px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:900;font-size:13.5px;margin-top:9px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .16s}
+.add:active{transform:scale(.96)}
+.xs{position:absolute;z-index:9;top:8px;inset-inline-start:10px;width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.42);display:grid;place-items:center;font-size:16px;opacity:0;pointer-events:none;transition:opacity .24s}
+.stage.zoom .xs{opacity:1;pointer-events:auto}
+.hint{position:absolute;z-index:5;left:50%;bottom:6px;transform:translateX(-50%);font-size:10.5px;color:rgba(249,239,219,.6);
+  transition:opacity .3s}
+.stage.zoom .hint{opacity:0}
+
+/* ---------- cats rail ---------- */
+.cats{position:relative;z-index:6;flex:none;display:flex;gap:9px;overflow-x:auto;padding:5px 12px 3px;scrollbar-width:none;direction:rtl}
+.cats::-webkit-scrollbar{display:none}
+.ct{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:52px}
+.ct .cp{width:38px;height:38px;border-radius:50%;position:relative;overflow:hidden;background:#74140d;
+  box-shadow:0 3px 8px rgba(0,0,0,.4),0 0 0 1.5px rgba(232,192,122,.5) inset,0 0 0 3px rgba(0,0,0,.14);
+  transition:transform .24s var(--cam),box-shadow .24s}
+.ct .cp img{width:100%;height:100%;object-fit:cover}
+.ct .cp .ic{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#9a2016 0 34%,#7a150e 34% 35%,#9a2016 35% 58%,#7a150e 58% 59%,#9a2016 59% 100%);
+  box-shadow:inset 0 0 0 1px rgba(232,192,122,.45)}
+.ct span{font-size:8.5px;font-weight:800;color:rgba(249,239,219,.72);text-align:center;line-height:1.08;
+  max-width:54px;height:19px;overflow:hidden}
+.ct.on .cp{transform:translateY(-2px) scale(1.08);box-shadow:0 5px 12px rgba(0,0,0,.45),0 0 0 2px var(--gold) inset,0 0 0 3px var(--gold)}
+.ct.on span{color:var(--cream)}
+
+/* ---------- footer ---------- */
+.foot{position:relative;z-index:6;flex:none;padding:2px 10px calc(5px + var(--sab));text-align:center}
+.brn{display:flex;gap:6px;justify-content:center;margin-bottom:3px}
+.br{height:24px;padding:0 10px;border-radius:8px;border:1px solid rgba(232,192,122,.35);background:rgba(0,0,0,.22);
+  font-size:10px;font-weight:800;color:rgba(249,239,219,.8)}
+.br.on{background:rgba(240,194,90,.2);border-color:var(--gold);color:var(--cream)}
+.ln{display:flex;align-items:center;justify-content:center;gap:8px;font-size:9.5px;color:rgba(249,239,219,.66)}
+.pv{border:1px solid rgba(240,194,90,.5);color:var(--gold);border-radius:20px;padding:1px 7px;font-size:9px;font-weight:800}
+.sg a{color:var(--gold);text-decoration:none;font-weight:800}
+.tr{font-size:8.5px;color:rgba(249,239,219,.44);margin-top:2px}
+
+/* ---------- cart sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(20,4,2,.62);opacity:0;pointer-events:none;transition:opacity .24s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:21;inset-inline:0;bottom:0;max-height:78dvh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#6d130c,#4a0b06);border-top:1px solid rgba(232,192,122,.4);
+  border-radius:16px 16px 0 0;transform:translateY(101%);transition:transform .36s var(--cam);
+  padding-bottom:calc(10px + var(--sab))}
+.sheet.on{transform:none}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.sheet .hd b{font-size:15px}
+.sheet .hd button{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.3);font-size:15px}
+.lines{overflow-y:auto;padding:0 12px}
+.ln2{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(232,192,122,.16)}
+.ln2 .nm2{flex:1;font-size:12px;font-weight:800}
+.ln2 .nm2 s{display:block;font-size:9.5px;color:var(--gold2);text-decoration:none;font-weight:700}
+.ln2 .q{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900}
+.ln2 .q button{width:24px;height:24px;border-radius:7px;background:rgba(0,0,0,.28);font-size:13px}
+.ln2 .pr2{font-size:12px;font-weight:900;color:var(--gold);min-width:52px;text-align:left}
+.sheet .tot{display:flex;justify-content:space-between;padding:10px 14px 6px;font-size:13px;font-weight:900}
+.sheet .tot b{color:var(--gold);font-size:16px}
+.sheet .go2{margin:2px 12px 0;height:46px;border-radius:13px;background:var(--gold);color:var(--ink);font-weight:900;font-size:14px;
+  display:grid;place-items:center;text-decoration:none}
+.sheet .fine{font-size:9.5px;color:rgba(249,239,219,.55);text-align:center;margin-top:7px;line-height:1.5}
+.empty{padding:22px 12px;text-align:center;font-size:12px;color:rgba(249,239,219,.6)}
+
+/* ---------- toast / banner ---------- */
+#toast{position:fixed;left:50%;bottom:calc(150px + var(--sab));transform:translate(-50%,12px);z-index:30;
+  background:rgba(20,4,2,.92);border:1px solid rgba(232,192,122,.4);border-radius:12px;padding:8px 14px;
+  font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--cam)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#ib{position:fixed;z-index:40;inset-inline:8px;top:calc(6px + env(safe-area-inset-top));display:none;align-items:center;gap:8px;
+  background:rgba(20,4,2,.94);border:1px solid rgba(232,194,122,.45);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:700}
+#ib.on{display:flex}
+#ib .txt{flex:1}
+#ib .txt b{color:var(--gold)}
+#ib .yes{background:var(--gold);color:var(--ink);border-radius:9px;height:28px;padding:0 10px;font-weight:900;font-size:11px}
+#ib .x{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.3);font-size:13px}
+
+/* roll-in of the cloth */
+#roll{position:absolute;z-index:12;left:0;right:0;top:0;height:16px;pointer-events:none;
+  background:linear-gradient(180deg,#c9a05a,#8a5a2a 45%,#3d1a0a 100%);border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translateY(-30px);opacity:0}
+#app.open #roll{animation:roll .74s var(--cam) both}
+#app.open .stage{animation:reveal .74s var(--cam) both}
+@keyframes roll{0%{opacity:1;transform:translateY(-30px)}12%{opacity:1}100%{opacity:0;transform:translateY(calc(100dvh - 40px))}}
+@keyframes reveal{0%{clip-path:inset(0 0 96% 0)}100%{clip-path:inset(0 0 0 0)}}
+
+@media (min-width:820px){
+  .stage{max-width:none;margin:0;width:100%}
+  .board{inset:0}
+  .cats{justify-content:center}
+  .top{padding:12px 22px 8px;gap:14px}
+  .brand img{width:46px;height:46px;border-radius:12px}
+  .brand b{font-size:23px}
+  .brand i{font-size:10px;letter-spacing:.2em}
+  .pill{height:44px;font-size:14px;padding:0 14px;border-radius:13px}
+  .pill b{font-size:15px}
+  .pill .n{min-width:20px;height:20px;font-size:12px}
+  .band{height:18px;background-size:auto 18px}
+  .cats{gap:16px;padding:8px 22px 4px}
+  .ct{width:78px;gap:5px}
+  .ct .cp{width:54px;height:54px}
+  .ct span{font-size:12px;max-width:82px;height:26px}
+  .foot{padding:6px 22px 8px}
+  .brn{gap:10px;margin-bottom:7px}
+  .br{height:34px;font-size:13px;padding:0 16px;border-radius:10px}
+  .ln{font-size:13px;gap:12px}
+  .pv{font-size:12px;padding:2px 10px}
+  .tr{font-size:11px;margin-top:5px}
+  .detail{width:300px;top:13%;inset-inline-start:36px}
+  .detail h2{font-size:34px}
+  .detail .price{font-size:44px}
+  .detail .price s{font-size:18px}
+  .detail .sub{font-size:13px}
+  .sz{font-size:13px;padding:7px 11px;border-radius:11px}
+  .sz i{font-size:11px}
+  .add{height:52px;font-size:17px;border-radius:14px}
+  .hint{font-size:13px;bottom:12px}
+  .xs{width:42px;height:42px;font-size:20px;top:14px;inset-inline-start:36px}
+  .sheet{max-height:70dvh}
+  .sheet .hd b{font-size:20px}
+  .ln2 .nm2{font-size:16px}
+  .ln2 .q{font-size:16px}
+  .ln2 .pr2{font-size:16px}
+  .sheet .tot{font-size:17px}
+  .sheet .tot b{font-size:22px}
+  .sheet .go2{height:56px;font-size:18px}
+  .sheet .fine{font-size:12px}
+  .empty{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
 </head>
 <body>
+<div id="app">
+  <div class="weave"></div>
+  <div class="vig"></div>
+  <div id="roll"></div>
 
-<div id="ib" aria-hidden="true">
-  <div class="txt">ثبّت المنيو على شاشتك — <b>يفتح أسرع</b></div>
-  <button class="yes" id="ibYes">ثبّت</button>
-  <button class="x" id="ibX" aria-label="إغلاق">×</button>
-</div>
-
-<header class="top" id="top">
-  <div class="mark"><img src="logo.webp" alt="عم عيسى"></div>
-  <div class="nm"><b>عم عيسى</b><span>CHARCOAL GRILL</span></div>
-  <button class="cart" id="cartBtn" aria-label="الطلب">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.6A3 3 0 0 1 12 3a3 3 0 0 1 3 2.6V7"/></svg>
-    <span class="bdg" id="bdg">0</span>
-  </button>
-</header>
-
-<section class="hero">
-  <div class="ph"><img src="hero-900.webp" alt="" width="900" height="900" fetchpriority="high"></div>
-  <div class="veil"></div>
-  <div class="collage" aria-hidden="true">
-    <span class="pl p1"><img src="d-kofta-360.webp" alt=""></span>
-    <span class="pl p2"><img src="d-mosahab-360.webp" alt=""></span>
-    <span class="pl p3"><img src="d-kebab-360.webp" alt=""></span>
+  <div id="ib">
+    <div class="txt">ثبّت المنيو على شاشتك — <b>يفتح أسرع</b></div>
+    <button class="yes" id="ibYes">ثبّت</button>
+    <button class="x" id="ibX" aria-label="إغلاق">×</button>
   </div>
-  <canvas id="embers"></canvas>
-  <div class="wrap" style="width:100%">
+
+  <header class="top">
+    <div class="tl">
+      <button class="pill gold" id="cartBtn"><span>طبق فاضي</span><span class="n" id="cn">0</span></button>
+      <button class="pill" id="allBtn">السفرة كاملة</button>
+    </div>
     <div class="brand">
-      <div class="lg"><img src="logo.webp" alt="لوجو عم عيسى"></div>
-      <div class="t"><b>عم عيسى</b><span>CHARCOAL GRILL · ALEX</span></div>
+      <div>
+        <b>عم عيسى</b>
+        <i>CHARCOAL GRILL · ALEX</i>
+      </div>
+      <img src="logo.webp" alt="عم عيسى">
     </div>
-    <div class="kick"><i></i> منيو المشويات على الفحم</div>
-    <h1>سفرة<em>على الفحم</em></h1>
-    <p class="tag" id="tag"></p>
-    <div class="cta">
-      <button class="btn pri" id="goMenu">اتفرج على المنيو</button>
-      <button class="btn gho" id="goHot">الأكثر طلباً</button>
-    </div>
-    <div class="facts">
-      <div><b>٨٠ صنف</b>من المنيو المطبوع</div>
-      <div><b>فرعين</b>السيوف · جرين بلازا</div>
-      <div><b>واتساب</b>الطلب في دقيقة</div>
-    </div>
-  </div>
-  <div class="scrollcue">⌄</div>
-</section>
+  </header>
+  <div class="band"></div>
 
-<div class="modes" id="modes">
-  <button class="on" data-mode="one">طبق فاضي</button>
-  <button data-mode="full">السفرة كاملة</button>
+  <main class="stage" id="stage">
+    <div class="board" id="board"></div>
+    <button class="xs" id="back" aria-label="رجوع">×</button>
+    <section class="detail" id="detail" aria-live="polite"></section>
+    <div class="hint" id="hint">دوس على أي طبق</div>
+  </main>
+
+  <div class="band"></div>
+  <nav class="cats" id="cats"></nav>
+
+  <footer class="foot">
+    <div class="brn">
+      <button class="br on" data-br="السيوف">فرع السيوف</button>
+      <button class="br" data-br="جرين بلازا">جرين بلازا</button>
+    </div>
+    <div class="ln">
+      <span class="pv">Unofficial preview</span>
+      <span class="sg">Designed &amp; developed by <a href="https://wa.me/201555380638" target="_blank" rel="noopener">Tarek Hossam</a></span>
+    </div>
+    <div class="tr">الأسعار من منيو المطعم المطبوع · المواعيد والتوصيل والحد الأدنى بيانات تجريبية · صور الأطباق توضيحية</div>
+  </footer>
 </div>
-
-<main>
-  <section class="table">
-    <div class="wrap">
-      <div class="thd"><h2>سفرة عم عيسى<small>أطباق المطعم نفسه — دوس على أي طبق</small></h2></div>
-      <div class="plates" id="featRail"></div>
-    </div>
-  </section>
-
-  <div class="cats">
-    <div class="wrap"><div class="rail2" id="catRail"></div></div>
-  </div>
-
-  <div class="wrap" id="menu"></div>
-
-  <section class="info wrap" id="info"></section>
-</main>
-
-<footer class="wrap" id="foot"></footer>
-
-<div class="frame" aria-hidden="true"></div>
 
 <div class="scrim" id="scrim"></div>
-
-<section class="sheet" id="dishSheet" aria-modal="true" role="dialog" aria-label="تفاصيل الطبق">
-  <div class="grab"></div>
-  <button class="x" data-close aria-label="إغلاق">×</button>
-  <div class="body" id="dishBody"></div>
-  <div class="foot">
-    <div class="tot"><small id="dTotLbl">الإجمالي</small><b id="dTot">0 ج</b></div>
-    <button class="btn pri" id="dAdd">أضف للطلب</button>
-  </div>
+<section class="sheet" id="cartSheet" aria-hidden="true">
+  <div class="hd"><b>طبقك</b><button id="cartX" aria-label="إغلاق">×</button></div>
+  <div class="lines" id="cartBody"></div>
+  <div class="tot"><span>الإجمالي</span><b id="cartTot">0 ج</b></div>
+  <a class="go2" id="wa" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <div class="fine">الطلب بيتبعت على واتساب الفرع، والمطعم بيأكد السعر والتوفر.</div>
 </section>
+<div id="toast"></div>
 
-<section class="sheet" id="cartSheet" aria-modal="true" role="dialog" aria-label="الطلب">
-  <div class="grab"></div>
-  <button class="x" data-close aria-label="إغلاق">×</button>
-  <div class="body" id="cartBody"></div>
-  <div class="foot">
-    <div class="tot"><small>الإجمالي</small><b id="cTot">0 ج</b></div>
-    <button class="btn pri" id="cSend">ابعت الطلب واتساب</button>
-  </div>
-</section>
+<script>
+var MENU = [{"id":"weights","n":"أوزان المشويات","items":[{"n":"كفتة مشوية","s":[{"l":"ربع","p":185},{"l":"نص","p":360},{"l":"كيلو","p":700}],"img":"k-kofta"},{"n":"كباب بتلو","s":[{"l":"ربع","p":285},{"l":"نص","p":560},{"l":"كيلو","p":1100}],"img":"k-kebab"},{"n":"فليتو مشوي","s":[{"l":"ربع","p":310},{"l":"نص","p":610},{"l":"كيلو","p":1200}],"img":"fillet"},{"n":"روزيف بلدي مشوي","s":[{"l":"ربع","p":285},{"l":"نص","p":560},{"l":"كيلو","p":1100}],"img":"roast"},{"n":"لحمة تريانكو","s":[{"l":"ربع","p":235},{"l":"نص","p":460},{"l":"كيلو","p":900}],"img":"k-tender"},{"n":"سدق مشوي","s":[{"l":"ربع","p":185},{"l":"نص","p":360},{"l":"كيلو","p":700}],"img":"k-sujuk"},{"n":"طرب بلدي مشوي","s":[{"l":"ربع","p":260},{"l":"نص","p":510},{"l":"كيلو","p":1000}],"img":null},{"n":"كبدة مشوية","s":[{"l":"ربع","p":135},{"l":"نص","p":260},{"l":"كيلو","p":500}],"img":"liver"},{"n":"شيش طاووق","s":[{"l":"ربع","p":185},{"l":"نص","p":360},{"l":"كيلو","p":700}],"img":"k-shish"},{"n":"كفتة فراخ","s":[{"l":"ربع","p":160},{"l":"نص","p":310},{"l":"كيلو","p":600}],"img":"chkofta"}]},{"id":"birds","n":"مشويات الطيور","items":[{"n":"فراخ مشوية","s":[{"l":"نص","p":175},{"l":"كيلو","p":330}],"img":"c-chicken"},{"n":"فراخ تندوري","s":[{"l":"نص","p":190},{"l":"كيلو","p":360}],"img":"c-tandoori"},{"n":"فراخ مسحب","s":[{"l":"نص","p":200},{"l":"كيلو","p":380}],"img":"d-mosahab"},{"n":"فراخ محشية","s":[{"l":"","p":450}],"img":"stuffedchicken"},{"n":"بطة محشية","s":[{"l":"","p":760}],"img":"duck"},{"n":"فرد حمام","s":[{"l":"","p":220}],"img":"d-pigeon"}]},{"id":"eskandarani","n":"اسكندراني عم عيسى","items":[{"n":"كبدة اسكندراني","s":[{"l":"ربع","p":140},{"l":"نص","p":260},{"l":"كيلو","p":500}],"img":"liveralex"},{"n":"كلوي","s":[{"l":"ربع","p":140},{"l":"نص","p":260},{"l":"كيلو","p":500}],"img":null},{"n":"سدق اسكندراني","s":[{"l":"ربع","p":190},{"l":"نص","p":360},{"l":"كيلو","p":700}],"img":"sausagepan"}]},{"id":"sandwiches","n":"سندوتشات عم عيسى","items":[{"n":"كفتة مشوية","s":[{"l":"فينو","p":35},{"l":"شامي","p":60},{"l":"بتي بان","p":60},{"l":"دبل","p":95}],"img":"swkofta"},{"n":"كباب بتلو","s":[{"l":"شامي","p":100},{"l":"بتي بان","p":100}],"img":"s-kebab"},{"n":"روزيف","s":[{"l":"شامي","p":100},{"l":"بتي بان","p":100},{"l":"دبل","p":180}],"img":"swroast"},{"n":"سندوتش فليتو","s":[{"l":"شامي","p":100},{"l":"بتي بان","p":100},{"l":"دبل","p":180}],"img":null},{"n":"لحمة تريانكو","s":[{"l":"شامي","p":80},{"l":"بتي بان","p":80}],"img":"swtender"},{"n":"طرب مشوي","s":[{"l":"شامي","p":90},{"l":"بتي بان","p":90},{"l":"دبل","p":160}],"img":"d-tarb"},{"n":"سدق مشوي","s":[{"l":"فينو","p":35},{"l":"شامي","p":60},{"l":"بتي بان","p":60},{"l":"دبل","p":95}],"img":"swsausage"},{"n":"كبدة اسكندراني","s":[{"l":"فينو","p":15},{"l":"شامي","p":30},{"l":"بتي بان","p":30},{"l":"دبل","p":50}],"img":null},{"n":"كبدة مشوية","s":[{"l":"شامي","p":50},{"l":"بتي بان","p":50},{"l":"دبل","p":85}],"img":"swliver2"},{"n":"كلوي","s":[{"l":"فينو","p":20},{"l":"شامي","p":35},{"l":"بتي بان","p":35},{"l":"دبل","p":55}],"img":"swkidney"},{"n":"شيش طاووق","s":[{"l":"شامي","p":70},{"l":"بتي بان","p":70},{"l":"دبل","p":100}],"img":"swshish"},{"n":"كفتة فراخ","s":[{"l":"فينو","p":30},{"l":"شامي","p":50},{"l":"بتي بان","p":50},{"l":"دبل","p":90}],"img":"swchicken"},{"n":"صدور فيليه","s":[{"l":"شامي","p":70},{"l":"بتي بان","p":70},{"l":"دبل","p":100}],"img":"swbreast"},{"n":"شيش تندوري","s":[{"l":"شامي","p":80},{"l":"بتي بان","p":80},{"l":"دبل","p":150}],"img":null}]},{"id":"bread","n":"عيش باللحمة","items":[{"n":"عيش باللحمة","s":[{"l":"عادي","p":120},{"l":"واش بيتزا","p":150},{"l":"ويتش","p":60},{"l":"ويتش جبنة","p":70}],"img":"d-bread"},{"n":"عيش بالسدق","s":[{"l":"عادي","p":130},{"l":"واش بيتزا","p":160},{"l":"ويتش","p":65},{"l":"ويتش جبنة","p":75}],"img":"breadsausage"},{"n":"عيش بالبسطرمة","s":[{"l":"عادي","p":130},{"l":"واش بيتزا","p":160},{"l":"ويتش","p":65},{"l":"ويتش جبنة","p":75}],"img":"breadbasturma"},{"n":"مشكل لحوم","s":[{"l":"عادي","p":145},{"l":"واش بيتزا","p":170}],"img":"breadmixed"},{"n":"عيش فراخ","s":[{"l":"عادي","p":130},{"l":"واش بيتزا","p":170},{"l":"ويتش","p":70},{"l":"ويتش جبنة","p":80}],"img":"breadchicken"},{"n":"مشكل جبن","s":[{"l":"عادي","p":150},{"l":"ويتش","p":85}],"img":"breadcheese"}]},{"id":"mahshi","n":"المحاشي","items":[{"n":"ورق عنب","s":[{"l":"ربع","p":95},{"l":"نص","p":190},{"l":"كيلو","p":360}],"img":"vineleaves"},{"n":"ممبار","s":[{"l":"ربع","p":95},{"l":"نص","p":190},{"l":"كيلو","p":360}],"img":"mombar"},{"n":"محشي مشكل","s":[{"l":"ربع","p":95},{"l":"نص","p":190},{"l":"كيلو","p":360}],"img":"mahshi"},{"n":"كرنب (موسمي)","s":[{"l":"ربع","p":95},{"l":"نص","p":190},{"l":"كيلو","p":360}],"img":"cabbage"}]},{"id":"appetizers","n":"المقبلات","items":[{"n":"صينية جلاش رول باللحمة المفرومة","s":[{"l":"نص","p":125},{"l":"كيلو","p":225}],"img":"goulash"},{"n":"رقاق شرقي","s":[{"l":"نص","p":125},{"l":"كيلو","p":225}],"img":"rakak"},{"n":"خضار سوتيه أو مشوي","s":[{"l":"","p":80}],"img":"veg"},{"n":"طبق مقبلات مشكل","s":[{"l":"نص","p":215},{"l":"كيلو","p":425}],"img":"mezze"},{"n":"باكت بطاطس","s":[{"l":"","p":25}],"img":"fries"},{"n":"سمبوسك لحمة","s":[{"l":"ربع","p":100},{"l":"نص","p":200},{"l":"كيلو","p":400}],"img":"samosa"},{"n":"سمبوسك بسطرمة","s":[{"l":"ربع","p":110},{"l":"نص","p":210},{"l":"كيلو","p":410}],"img":"samosa2"},{"n":"سمبوسك جبنة","s":[{"l":"ربع","p":85},{"l":"نص","p":160},{"l":"كيلو","p":300}],"img":"samosa3"}]},{"id":"soups","n":"الشوربة","items":[{"n":"شوربة لسان عصفور","s":[{"l":"","p":45}],"img":"soupbird"},{"n":"شوربة فراخ بالكريمة والمشروم","s":[{"l":"","p":100}],"img":"soupcream"},{"n":"شوربة خضار بالشعرية","s":[{"l":"","p":65}],"img":"soupveg"},{"n":"شوربة حمام","s":[{"l":"","p":135}],"img":"souppigeon"}]},{"id":"rice","n":"الأرز والمكرونة","items":[{"n":"أرز معمر ساده","s":[{"l":"","p":90}],"img":"ricebaked"},{"n":"أرز معمر باللحمة","s":[{"l":"","p":180}],"img":"ricemeat"},{"n":"أرز أبيض ساده أو بالشعرية","s":[{"l":"","p":40}],"img":"ricewhite"},{"n":"أرز خلطة","s":[{"l":"","p":40}],"img":"ricespice"},{"n":"برام شعرية بالمكسرات","s":[{"l":"","p":75}],"img":null},{"n":"مكرونة فرن بشاميل","s":[{"l":"","p":140}],"img":"pasta"},{"n":"مكبكة سادة","s":[{"l":"","p":70}],"img":null},{"n":"مكبكة لحم شمبري","s":[{"l":"ربع","p":300},{"l":"نص","p":550},{"l":"كيلو","p":1100}],"img":"mekbekashrimp"},{"n":"مكبكة لحم ضاني","s":[{"l":"ربع","p":330},{"l":"نص","p":600},{"l":"كيلو","p":1200}],"img":"mekbekalamb"}]},{"id":"salads","n":"سلطات","items":[{"n":"طحينة","s":[{"l":"","p":20}],"img":"tahini"},{"n":"بابا غنوج","s":[{"l":"","p":25}],"img":"baba"},{"n":"ثومية","s":[{"l":"","p":20}],"img":"toum"},{"n":"سلطة خضراء","s":[{"l":"","p":20}],"img":"saladgreen"},{"n":"سلطة حاتي","s":[{"l":"","p":25}],"img":"saladside"},{"n":"مخلل مشكل","s":[{"l":"","p":20}],"img":"pickles"},{"n":"فلفل أبو قلب جامد","s":[{"l":"","p":20}],"img":"chili"},{"n":"صوص رانش","s":[{"l":"","p":25}],"img":"ranch"},{"n":"جبنة قديمة","s":[{"l":"","p":25}],"img":"oldcheese"},{"n":"كولو سلو","s":[{"l":"","p":25}],"img":"coleslaw"}]},{"id":"extras","n":"أضافات","items":[{"n":"إضافة مكسرات","s":[{"l":"","p":20}],"img":"nuts"},{"n":"عيش (٥ أرغفة)","s":[{"l":"","p":20}],"img":"pita"},{"n":"مياه معدنية","s":[{"l":"","p":10}],"img":"water"},{"n":"بيبسي / ٧ أب","s":[{"l":"","p":25}],"img":"cola"}]},{"id":"kids","n":"وجبات الأطفال","items":[{"n":"وجبة كفتة أطفال","s":[{"l":"","p":120}],"img":"kidskofta"},{"n":"وجبة شيش أطفال","s":[{"l":"","p":140}],"img":"kidsshish"}]}];
+var SHOP = {wa:'20120496111', branch:'السيوف'};
+var board=document.getElementById('board'), stage=document.getElementById('stage'),
+    detail=document.getElementById('detail'), catsEl=document.getElementById('cats'),
+    cartSheet=document.getElementById('cartSheet'), scrim=document.getElementById('scrim');
+var cur = 0, plates = [], zoomed = -1, selSize = 0, cart = [];
+try{ cart = JSON.parse(localStorage.getItem('ameesa-cart')||'[]'); }catch(e){ cart=[]; }
 
-<div class="cartbar" id="cartbar">
-  <span class="n" id="cbN">0</span>
-  <span class="tx" id="cbTx">شوف طلبك</span>
-  <button class="go" id="cbGo">كمّل</button>
-</div>
-<div class="toast" id="toast"></div>
+function money(n){ return n+' ج'; }
+function el(t,c,h){ var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; }
 
-<script id="boot" type="application/json">{"shop":{"slug":"am-essa","name":"عم عيسى","sub":"مشويات على الفحم · إسكندرية","latin":"AM ESSA · CHARCOAL GRILL","kicker":"فحم · لحمة بلدي · إسكندراني","tagline":"كفتة تتشكّل بالإيد على الفحم. المنيو بأسعاره اللي على الحيطة، من غير زيادة.","logo":"logo.jpg","logoPlate":false,"hero":"hero.webp","phone":"01204961111","whatsapp":"20120496111","orderPrefix":"A","hours":{"text":"يومياً ١٠ ص — ١٢ م","trial":true},"branches":[{"id":"seyof","name":"السيوف","addr":"دوار السيوف — أمام المطافي، عمارات الإسكندرية ١"},{"id":"plaza","name":"جرين بلازا","addr":"سموحة — مول جرين بلازا، الدور الأول"}]},"theme":{"bg":"#100d0b","card":"#1b1613","card2":"#221c18","ink":"#f8f1e5","muted":"#a3957f","brand":"#d9491f","brandSoft":"rgba(217,73,31,.14)","gold":"#ea9982"},"categories":[{"id":"weights","name":"أوزان المشويات","items":[{"name":"كفتة مشوية","desc":"لحمة بلدي مفرومة على الفحم","img":"kofta.webp","sizes":[{"label":"ربع","price":185},{"label":"نص","price":360},{"label":"كيلو","price":700}],"soldOut":false},{"name":"كباب بتلو","desc":"قطع بتلو متبّلة على السيخ","img":null,"sizes":[{"label":"ربع","price":285},{"label":"نص","price":560},{"label":"كيلو","price":1100}],"soldOut":false},{"name":"فليتو مشوي","desc":"","img":null,"sizes":[{"label":"ربع","price":310},{"label":"نص","price":610},{"label":"كيلو","price":1200}],"soldOut":false},{"name":"روزيف بلدي مشوي","desc":"","img":null,"sizes":[{"label":"ربع","price":285},{"label":"نص","price":560},{"label":"كيلو","price":1100}],"soldOut":false},{"name":"لحمة تريانكو","desc":"","img":null,"sizes":[{"label":"ربع","price":235},{"label":"نص","price":460},{"label":"كيلو","price":900}],"soldOut":false},{"name":"سدق مشوي","desc":"سجق بلدي على الفحم","img":null,"sizes":[{"label":"ربع","price":185},{"label":"نص","price":360},{"label":"كيلو","price":700}],"soldOut":false},{"name":"طرب بلدي مشوي","desc":"الطرب الإسكندراني","img":null,"sizes":[{"label":"ربع","price":260},{"label":"نص","price":510},{"label":"كيلو","price":1000}],"soldOut":false},{"name":"كبدة مشوية","desc":"","img":null,"sizes":[{"label":"ربع","price":135},{"label":"نص","price":260},{"label":"كيلو","price":500}],"soldOut":false},{"name":"شيش طاووق","desc":"","img":null,"sizes":[{"label":"ربع","price":185},{"label":"نص","price":360},{"label":"كيلو","price":700}],"soldOut":false},{"name":"كفتة فراخ","desc":"","img":"chicken-kofta.webp","sizes":[{"label":"ربع","price":160},{"label":"نص","price":310},{"label":"كيلو","price":600}],"soldOut":false}],"icon":"grill","desc":"الوزن وزنك: ربع ونص وكيلو"},{"id":"birds","name":"مشويات الطيور","items":[{"name":"فراخ مشوية","desc":"على الفحم، ومعاها سلطات وعيش","img":"chicken.webp","sizes":[{"label":"نص","price":175},{"label":"كيلو","price":330}],"soldOut":false},{"name":"فراخ تندوري","desc":"","img":null,"sizes":[{"label":"نص","price":190},{"label":"كيلو","price":360}],"soldOut":false},{"name":"فراخ مسحب","desc":"مخلية ومتبّلة","img":"mosahab.webp","sizes":[{"label":"نص","price":200},{"label":"كيلو","price":380}],"soldOut":false},{"name":"فراخ محشية","desc":"فرخة كاملة محشية","img":"stuffed-chicken.webp","sizes":[{"label":"","price":450}],"soldOut":false},{"name":"بطة محشية","desc":"","img":"duck.webp","sizes":[{"label":"","price":760}],"soldOut":false},{"name":"فرد حمام","desc":"حمام مشوي","img":"pigeon.webp","sizes":[{"label":"","price":220}],"soldOut":false}],"icon":"bird","desc":"فراخ على الفحم لحد ما الجلد يقرقش"},{"id":"eskandarani","name":"اسكندراني عم عيسى","items":[{"name":"كبدة اسكندراني","desc":"","img":null,"sizes":[{"label":"ربع","price":140},{"label":"نص","price":260},{"label":"كيلو","price":500}],"soldOut":false},{"name":"كلوي","desc":"","img":null,"sizes":[{"label":"ربع","price":140},{"label":"نص","price":260},{"label":"كيلو","price":500}],"soldOut":false},{"name":"سدق اسكندراني","desc":"","img":null,"sizes":[{"label":"ربع","price":190},{"label":"نص","price":360},{"label":"كيلو","price":700}],"soldOut":false}],"icon":"grill","desc":"كبدة وكلوي وسدق على الطريقة الإسكندراني"},{"id":"sandwiches","name":"سندوتشات عم عيسى","items":[{"name":"كفتة مشوية","desc":"","img":null,"sizes":[{"label":"فينو","price":35},{"label":"شامي","price":60},{"label":"بتي بان","price":60},{"label":"دبل","price":95}],"soldOut":false},{"name":"كباب بتلو","desc":"","img":"kebab.webp","sizes":[{"label":"شامي","price":100},{"label":"بتي بان","price":100}],"soldOut":false},{"name":"روزيف","desc":"","img":null,"sizes":[{"label":"شامي","price":100},{"label":"بتي بان","price":100},{"label":"دبل","price":180}],"soldOut":false},{"name":"سندوتش فليتو","desc":"","img":null,"sizes":[{"label":"شامي","price":100},{"label":"بتي بان","price":100},{"label":"دبل","price":180}],"soldOut":false},{"name":"لحمة تريانكو","desc":"","img":null,"sizes":[{"label":"شامي","price":80},{"label":"بتي بان","price":80}],"soldOut":false},{"name":"طرب مشوي","desc":"","img":"tarb.webp","sizes":[{"label":"شامي","price":90},{"label":"بتي بان","price":90},{"label":"دبل","price":160}],"soldOut":false},{"name":"سدق مشوي","desc":"","img":"sujuk.webp","sizes":[{"label":"فينو","price":35},{"label":"شامي","price":60},{"label":"بتي بان","price":60},{"label":"دبل","price":95}],"soldOut":false},{"name":"كبدة اسكندراني","desc":"","img":null,"sizes":[{"label":"فينو","price":15},{"label":"شامي","price":30},{"label":"بتي بان","price":30},{"label":"دبل","price":50}],"soldOut":false},{"name":"كبدة مشوية","desc":"","img":null,"sizes":[{"label":"شامي","price":50},{"label":"بتي بان","price":50},{"label":"دبل","price":85}],"soldOut":false},{"name":"كلوي","desc":"","img":null,"sizes":[{"label":"فينو","price":20},{"label":"شامي","price":35},{"label":"بتي بان","price":35},{"label":"دبل","price":55}],"soldOut":false},{"name":"شيش طاووق","desc":"","img":null,"sizes":[{"label":"شامي","price":70},{"label":"بتي بان","price":70},{"label":"دبل","price":100}],"soldOut":false},{"name":"كفتة فراخ","desc":"","img":null,"sizes":[{"label":"فينو","price":30},{"label":"شامي","price":50},{"label":"بتي بان","price":50},{"label":"دبل","price":90}],"soldOut":false},{"name":"صدور فيليه","desc":"","img":null,"sizes":[{"label":"شامي","price":70},{"label":"بتي بان","price":70},{"label":"دبل","price":100}],"soldOut":false},{"name":"شيش تندوري","desc":"","img":null,"sizes":[{"label":"شامي","price":80},{"label":"بتي بان","price":80},{"label":"دبل","price":150}],"soldOut":false}],"icon":"sandwich","desc":"فينو وشامي وبتي بان، ودبل لو جعت"},{"id":"bread","name":"عيش باللحمة","items":[{"name":"عيش باللحمة","desc":"","img":"bread.webp","sizes":[{"label":"عادي","price":120},{"label":"واش بيتزا","price":150},{"label":"ويتش","price":60},{"label":"ويتش جبنة","price":70}],"soldOut":false},{"name":"عيش بالسدق","desc":"","img":null,"sizes":[{"label":"عادي","price":130},{"label":"واش بيتزا","price":160},{"label":"ويتش","price":65},{"label":"ويتش جبنة","price":75}],"soldOut":false},{"name":"عيش بالبسطرمة","desc":"","img":null,"sizes":[{"label":"عادي","price":130},{"label":"واش بيتزا","price":160},{"label":"ويتش","price":65},{"label":"ويتش جبنة","price":75}],"soldOut":false},{"name":"مشكل لحوم","desc":"","img":null,"sizes":[{"label":"عادي","price":145},{"label":"واش بيتزا","price":170}],"soldOut":false},{"name":"عيش فراخ","desc":"","img":null,"sizes":[{"label":"عادي","price":130},{"label":"واش بيتزا","price":170},{"label":"ويتش","price":70},{"label":"ويتش جبنة","price":80}],"soldOut":false},{"name":"مشكل جبن","desc":"","img":"cheese.webp","sizes":[{"label":"عادي","price":150},{"label":"ويتش","price":85}],"soldOut":false}],"icon":"bread","desc":"عيش سخن باللحمة، بيتاكل في إيدك"},{"id":"mahshi","name":"المحاشي","items":[{"name":"ورق عنب","desc":"","img":null,"sizes":[{"label":"ربع","price":95},{"label":"نص","price":190},{"label":"كيلو","price":360}],"soldOut":false},{"name":"ممبار","desc":"","img":null,"sizes":[{"label":"ربع","price":95},{"label":"نص","price":190},{"label":"كيلو","price":360}],"soldOut":false},{"name":"محشي مشكل","desc":"","img":null,"sizes":[{"label":"ربع","price":95},{"label":"نص","price":190},{"label":"كيلو","price":360}],"soldOut":false},{"name":"كرنب (موسمي)","desc":"في الموسم بس","img":null,"sizes":[{"label":"ربع","price":95},{"label":"نص","price":190},{"label":"كيلو","price":360}],"soldOut":false}],"icon":"leaf","desc":"ورق عنب وممبار ومحشي بالكيلو"},{"id":"appetizers","name":"المقبلات","items":[{"name":"صينية جلاش رول باللحمة المفرومة","desc":"","img":null,"sizes":[{"label":"نص","price":125},{"label":"كيلو","price":225}],"soldOut":false},{"name":"رقاق شرقي","desc":"","img":null,"sizes":[{"label":"نص","price":125},{"label":"كيلو","price":225}],"soldOut":false},{"name":"خضار سوتيه أو مشوي","desc":"","img":"veg.webp","sizes":[{"label":"","price":80}],"soldOut":false},{"name":"طبق مقبلات مشكل","desc":"","img":null,"sizes":[{"label":"نص","price":215},{"label":"كيلو","price":425}],"soldOut":false},{"name":"باكت بطاطس","desc":"","img":null,"sizes":[{"label":"","price":25}],"soldOut":false},{"name":"سمبوسك لحمة","desc":"","img":null,"sizes":[{"label":"ربع","price":100},{"label":"نص","price":200},{"label":"كيلو","price":400}],"soldOut":false},{"name":"سمبوسك بسطرمة","desc":"","img":null,"sizes":[{"label":"ربع","price":110},{"label":"نص","price":210},{"label":"كيلو","price":410}],"soldOut":false},{"name":"سمبوسك جبنة","desc":"","img":null,"sizes":[{"label":"ربع","price":85},{"label":"نص","price":160},{"label":"كيلو","price":300}],"soldOut":false}],"icon":"bowl","desc":"قبل المشاوي، تفتح النفس"},{"id":"soups","name":"الشوربة","items":[{"name":"شوربة لسان عصفور","desc":"","img":"soup-orzo.webp","sizes":[{"label":"","price":45}],"soldOut":false},{"name":"شوربة فراخ بالكريمة والمشروم","desc":"","img":"soup-cream.webp","sizes":[{"label":"","price":100}],"soldOut":false},{"name":"شوربة خضار بالشعرية","desc":"","img":"soup-veg.webp","sizes":[{"label":"","price":65}],"soldOut":false},{"name":"شوربة حمام","desc":"","img":null,"sizes":[{"label":"","price":135}],"soldOut":false}],"icon":"soup","desc":"سخنة على طول"},{"id":"rice","name":"الأرز والمكرونة","items":[{"name":"أرز معمر ساده","desc":"","img":null,"sizes":[{"label":"","price":90}],"soldOut":false},{"name":"أرز معمر باللحمة","desc":"","img":null,"sizes":[{"label":"","price":180}],"soldOut":false},{"name":"أرز أبيض ساده أو بالشعرية","desc":"","img":null,"sizes":[{"label":"","price":40}],"soldOut":false},{"name":"أرز خلطة","desc":"","img":"rice.webp","sizes":[{"label":"","price":40}],"soldOut":false},{"name":"برام شعرية بالمكسرات","desc":"","img":null,"sizes":[{"label":"","price":75}],"soldOut":false},{"name":"مكرونة فرن بشاميل","desc":"","img":"pasta.webp","sizes":[{"label":"","price":140}],"soldOut":false},{"name":"مكبكة سادة","desc":"","img":null,"sizes":[{"label":"","price":70}],"soldOut":false},{"name":"مكبكة لحم شمبري","desc":"","img":null,"sizes":[{"label":"ربع","price":300},{"label":"نص","price":550},{"label":"كيلو","price":1100}],"soldOut":false},{"name":"مكبكة لحم ضاني","desc":"","img":null,"sizes":[{"label":"ربع","price":330},{"label":"نص","price":600},{"label":"كيلو","price":1200}],"soldOut":false}],"icon":"rice","desc":"جنب المشاوي، مفيش مشاوي من غيرهم"},{"id":"salads","name":"سلطات","items":[{"name":"طحينة","desc":"","img":"baba.webp","sizes":[{"label":"","price":20}],"soldOut":false},{"name":"بابا غنوج","desc":"","img":"toum.webp","sizes":[{"label":"","price":25}],"soldOut":false},{"name":"ثومية","desc":"","img":"salad-green.webp","sizes":[{"label":"","price":20}],"soldOut":false},{"name":"سلطة خضراء","desc":"","img":"pickles.webp","sizes":[{"label":"","price":20}],"soldOut":false},{"name":"سلطة حاتي","desc":"","img":"tandoori.webp","sizes":[{"label":"","price":25}],"soldOut":false},{"name":"مخلل مشكل","desc":"","img":null,"sizes":[{"label":"","price":20}],"soldOut":false},{"name":"فلفل أبو قلب جامد","desc":"","img":null,"sizes":[{"label":"","price":20}],"soldOut":false},{"name":"صوص رانش","desc":"","img":null,"sizes":[{"label":"","price":25}],"soldOut":false},{"name":"جبنة قديمة","desc":"","img":null,"sizes":[{"label":"","price":25}],"soldOut":false},{"name":"كولو سلو","desc":"","img":null,"sizes":[{"label":"","price":25}],"soldOut":false}],"icon":"salad","desc":"طحينة وثومية وبابا غنوج"},{"id":"extras","name":"أضافات","items":[{"name":"إضافة مكسرات","desc":"","img":null,"sizes":[{"label":"","price":20}],"soldOut":false},{"name":"عيش (٥ أرغفة)","desc":"","img":null,"sizes":[{"label":"","price":20}],"soldOut":false},{"name":"مياه معدنية","desc":"","img":"pepsi.webp","sizes":[{"label":"","price":10}],"soldOut":false},{"name":"بيبسي / ٧ أب","desc":"","img":null,"sizes":[{"label":"","price":25}],"soldOut":false}],"icon":"plus","desc":"اللي بيكمّل"},{"id":"kids","name":"وجبات الأطفال","items":[{"name":"وجبة كفتة أطفال","desc":"كفتة ورز وبطاطس ولعبة","img":"kids-kofta.webp","sizes":[{"label":"","price":120}],"soldOut":false},{"name":"وجبة شيش أطفال","desc":"شيش ورز وبطاطس ولعبة","img":"kids-shish.webp","sizes":[{"label":"","price":140}],"soldOut":false}],"icon":"kids","desc":"بالعبة، ولهم نصيب من المشاوي"}],"featured":[{"img":"img-kofta.webp","name":"كفتة مشوية"},{"img":"img-kebab.webp","name":"كباب بتلو"},{"img":"img-mosahab.webp","name":"فراخ مسحب"},{"img":"img-tarb.webp","name":"طرب إسكندراني"},{"img":"img-mixed-grill.webp","name":"مشكل مشاوي"},{"img":"img-pigeon.webp","name":"حمام مشوي"}],"featuredTitle":"الأكثر طلباً","notes":["الأسعار من منيو المطعم المطبوع، وبتتغيّر مع الوقت — أكّد السعر مع الفرع وقت الطلب.","المواعيد ومناطق التوصيل والحد الأدنى بيانات تجريبية لحد ما المطعم يأكدها.","الطلب بيتبعت على واتساب الفرع برقم طلب، والمطعم يأكد معاك.","الصور لأطباق المطعم نفسه، والشكل النهائي ممكن يختلف بسيط."],"footerNote":"منيو تجريبي غير رسمي — مش الصفحة الرسمية للمطعم."}</script>
-<script src="site.js" defer></script>
+/* ---------- category rail ---------- */
+var SHORT={'أوزان المشويات':'المشويات','مشويات الطيور':'الطيور','اسكندراني عم عيسى':'اسكندراني',
+  'سندوتشات عم عيسى':'سندوتشات','الأرز والمكرونة':'أرز ومكرونة','وجبات الأطفال':'أطفال'};
+function shortName(n){ return SHORT[n] || n; }
+
+function goCat(i){
+  if(i===cur){ return; }
+  closeZoom(true);
+  board.style.transition='transform .22s ease-in,opacity .22s ease-in';
+  board.style.transform='scale(1.05)';
+  board.style.opacity='0';
+  setTimeout(function(){
+    cur=i; drawCats(); drawBoard();
+    board.style.transition='none';
+    board.style.transform='scale(.93)';
+    board.style.opacity='0';
+    void board.offsetWidth;
+    board.style.transition='transform .44s var(--cam),opacity .34s ease-out';
+    board.style.transform='scale(1)';
+    board.style.opacity='1';
+    var a=catsEl.children[cur];
+    if(a&&a.scrollIntoView){ a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }
+  },230);
+}
+
+function drawCats(){
+  catsEl.innerHTML='';
+  MENU.forEach(function(c,i){
+    var ph=null; c.items.forEach(function(it){ if(!ph&&it.img) ph=it.img; });
+    var b=el('button','ct'+(i===cur?' on':''));
+    var cp=el('span','cp');
+    cp.innerHTML = ph ? '<img src="'+ph+'-360.webp" alt="" loading="lazy" decoding="async">' : '<span class="ic"></span>';
+    b.appendChild(cp); b.appendChild(el('span',null,shortName(c.n)));
+    b.addEventListener('click',function(){ goCat(i); });
+    catsEl.appendChild(b);
+  });
+  var act = catsEl.children[cur];
+  if (cur === 0) { catsEl.scrollLeft = 0; }
+  else if (act && act.scrollIntoView) { act.scrollIntoView({inline:'center',block:'nearest'}); }
+}
+
+/* ---------- board layout ---------- */
+function layout(n,W,H){
+  var pos=[];
+  if(W>=900){
+    if(n<=4){
+      var sad=Math.min(W*0.30,H*0.62);
+      pos.push({x:W*0.5,y:H*0.47,d:sad});
+      var ssat = n===2 ? [{a:-0.45,r:0.40,d:0.58}]
+              : n===3 ? [{a:-0.42,r:0.42,d:0.56},{a:1.95,r:0.42,d:0.52}]
+              :         [{a:-0.80,r:0.42,d:0.50},{a:2.25,r:0.42,d:0.48},{a:1.35,r:0.40,d:0.45}];
+      ssat.forEach(function(s){
+        var sd=sad*s.d, sx=W*0.5+Math.cos(s.a)*W*s.r*0.9, sy=H*0.47+Math.sin(s.a)*H*s.r*0.72;
+        pos.push({x:sx,y:sy,d:sd});
+      });
+      var sx0=1e9,sx1=-1e9,sy0=1e9,sy1=-1e9;
+      pos.forEach(function(p){sx0=Math.min(sx0,p.x-p.d/2);sx1=Math.max(sx1,p.x+p.d/2);sy0=Math.min(sy0,p.y-p.d/2);sy1=Math.max(sy1,p.y+p.d/2);});
+      var sdx=W*0.5-(sx0+sx1)/2, sdy=H*0.5-(sy0+sy1)/2;
+      pos.forEach(function(p){
+        p.x=Math.min(Math.max(p.x+sdx,p.d/2+10),W-p.d/2-10);
+        p.y=Math.min(Math.max(p.y+sdy,p.d/2+10),H-p.d/2-10);
+      });
+      return pos;
+    }
+    var wad=Math.min(W*0.28,H*0.58);
+    pos.push({x:W*0.5,y:H*0.47,d:wad});
+    var wrest=n-1;
+    if(wrest>0){
+      var wper=Math.min(wrest,6);
+      for(var wi=0;wi<wper;wi++){
+        var wa=-Math.PI/2+(wi+0.5)*(2*Math.PI/wper)+0.22;
+        pos.push({x:W*0.5+Math.cos(wa)*W*0.30, y:H*0.47+Math.sin(wa)*H*0.33, d:wad*0.50});
+      }
+      var wrem=wrest-wper;
+      for(var wj=0;wj<wrem;wj++){
+        var wb=-Math.PI/2+(wj+0.5)*(2*Math.PI/Math.max(wrem,1))-0.28;
+        pos.push({x:W*0.5+Math.cos(wb)*W*0.43, y:H*0.47+Math.sin(wb)*H*0.43, d:wad*0.36});
+      }
+    }
+    pos.forEach(function(p){
+      p.x=Math.min(Math.max(p.x,p.d/2+10),W-p.d/2-10);
+      p.y=Math.min(Math.max(p.y,p.d/2+10),H-p.d/2-10);
+    });
+    return pos;
+  }
+  if(n<=4){
+    var ay=H*0.56, ad=(n===2?0.52:n===3?0.52:0.50)*W;
+    pos.push({x:W*0.5,y:ay,d:ad});
+    var sat = n===2 ? [{a:-0.45,r:0.38,d:0.40}]
+            : n===3 ? [{a:-0.45,r:0.40,d:0.38},{a:1.95,r:0.40,d:0.36}]
+            :         [{a:-0.75,r:0.40,d:0.34},{a:2.25,r:0.40,d:0.33},{a:1.35,r:0.37,d:0.31}];
+    sat.forEach(function(s){
+      var d=W*s.d, x=W*0.5+Math.cos(s.a)*W*s.r, y=ay+Math.sin(s.a)*H*s.r*0.55;
+      x=Math.min(Math.max(x, d/2+5), W-d/2-5);
+      y=Math.min(Math.max(y, d/2+5), H-d/2-5);
+      pos.push({x:x,y:y,d:d});
+    });
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    pos.forEach(function(p){x0=Math.min(x0,p.x-p.d/2);x1=Math.max(x1,p.x+p.d/2);y0=Math.min(y0,p.y-p.d/2);y1=Math.max(y1,p.y+p.d/2);});
+    var dx=W*0.5-(x0+x1)/2, dy=H*0.525-(y0+y1)/2;
+    pos.forEach(function(p){
+      p.x=Math.min(Math.max(p.x+dx,p.d/2+6),W-p.d/2-6);
+      p.y=Math.min(Math.max(p.y+dy,p.d/2+6),H-p.d/2-6);
+    });
+    return pos;
+  }
+  pos.push({x:W*0.5,y:H*0.45,d:W*0.52});
+  var rest=n-1;
+  if(rest>0){
+    var per1=Math.min(rest,6);
+    for(var i=0;i<per1;i++){
+      var a=-Math.PI/2+(i+0.5)*(2*Math.PI/per1)+0.24;
+      pos.push({x:W*0.5+Math.cos(a)*W*0.33, y:H*0.45+Math.sin(a)*H*0.32, d:W*0.26});
+    }
+    var rem=rest-per1;
+    for(var j=0;j<rem;j++){
+      var b=-Math.PI/2+(j+0.5)*(2*Math.PI/Math.max(rem,1))-0.3;
+      pos.push({x:W*0.5+Math.cos(b)*W*0.43, y:H*0.45+Math.sin(b)*H*0.40, d:W*0.19});
+    }
+  }
+  pos.forEach(function(p){
+    p.x=Math.min(Math.max(p.x,p.d/2+6),W-p.d/2-6);
+    p.y=Math.min(Math.max(p.y,p.d/2+6),H-p.d/2-6);
+  });
+  return pos;
+}
+
+function itemPrice(it){ return it.s.length? it.s[0].p : 0; }
+
+function capFont(d,name){
+  var base=Math.min(15,Math.max(7.5,Math.round(d*0.098)));
+  var fit=(d*0.60)/(Math.max(name.length,6)*0.56);
+  return Math.max(6.5,Math.round(Math.min(base,fit)*2)/2);
+}
+
+function drawBoard(){
+  var W=stage.clientWidth, H=stage.clientHeight;
+  board.innerHTML=''; plates=[]; zoomed=-1; stage.classList.remove('zoom');
+  var items = MENU[cur].items;
+  var pos = layout(items.length, W, H);
+  items.forEach(function(it,i){
+    var p=pos[i]||pos[pos.length-1];
+    var b=el('button','pl'+(it.img?'':' draw'));
+    b.style.left=p.x+'px'; b.style.top=p.y+'px'; b.style.width=p.d+'px'; b.style.height=p.d+'px';
+    b.style.zIndex = i===0 ? 5 : 2;
+    var disc=el('span','disc');
+    if(it.img){
+      disc.innerHTML='<img src="'+it.img+'-360.webp" srcset="'+it.img+'-360.webp 360w, '+it.img+'-720.webp 720w" sizes="'+
+        (i===0?'240px':'130px')+'" alt="'+it.n+'" loading="lazy" decoding="async">'+
+        '<span class="cap" style="font-size:'+capFont(p.d,it.n)+'px"><b>'+it.n+'</b><s>'+
+        (it.s.length>1?'من ':'')+money(itemPrice(it))+'</s></span>';
+      b.appendChild(disc);
+    }else{
+      disc.innerHTML='<span class="in"><b style="font-size:'+Math.max(8,Math.round(p.d*0.115))+'px">'+it.n+'</b><s style="font-size:'+
+        Math.max(9,Math.round(p.d*0.125))+'px">'+money(itemPrice(it))+'</s></span>';
+      b.appendChild(disc);
+    }
+    b.addEventListener('click',function(ev){ ev.stopPropagation(); if(zoomed===i){ return; } zoom(i); });
+    board.appendChild(b); plates.push({el:b,it:it,x:p.x,y:p.y,d:p.d});
+  });
+}
+
+/* ---------- camera zoom ---------- */
+function zoom(i){
+  var p=plates[i], sr=stage.getBoundingClientRect();
+  var wide=sr.width>=900;
+  var targetD=wide?Math.min(sr.width*0.52, sr.height*0.74):Math.min(sr.width*0.66, sr.height*0.46);
+  var s=Math.max(1.05, targetD/p.d);
+  var cx=p.x, cy=p.y;
+  var tx=(wide?sr.width*0.36:sr.width*0.34) - cx*s, ty=(wide?sr.height*0.55:sr.height*0.60) - cy*s;
+  board.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+  plates.forEach(function(q,k){ q.el.classList.toggle('act',k===i); });
+  zoomed=i; selSize=0;
+  stage.classList.add('zoom');
+  renderDetail();
+}
+function closeZoom(instant){
+  zoomed=-1;
+  if(instant){ board.style.transition='none'; }
+  board.style.transform='translate(0,0) scale(1)';
+  stage.classList.remove('zoom');
+  plates.forEach(function(q){ q.el.classList.remove('act'); });
+  if(instant){ void board.offsetWidth; board.style.transition=''; }
+}
+
+function renderDetail(){
+  var it=plates[zoomed].it, s=it.s[selSize]||{l:'',p:0};
+  var h='<h2>'+it.n+'</h2>';
+  h+='<div class="price">'+s.p+'<s>ج</s></div>';
+  if(it.s.length>1){
+    h+='<div class="sizes">'+it.s.map(function(z,k){
+      return '<button class="sz'+(k===selSize?' on':'')+'" data-k="'+k+'">'+(z.l||'الحجم')+'<i>'+z.p+' ج</i></button>';
+    }).join('')+'</div>';
+  }
+  h+='<button class="add" id="addBtn">ضيفه للطلب</button>';
+  detail.innerHTML=h;
+  Array.prototype.forEach.call(detail.querySelectorAll('.sz'),function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); selSize=+b.dataset.k; renderDetail(); });
+  });
+  detail.querySelector('#addBtn').addEventListener('click',function(e){ e.stopPropagation(); addToCart(it,selSize); });
+}
+
+/* ---------- cart ---------- */
+function cartCount(){ return cart.reduce(function(a,l){return a+l.q;},0); }
+function cartSum(){ return cart.reduce(function(a,l){return a+l.p*l.q;},0); }
+function save(){ try{ localStorage.setItem('ameesa-cart',JSON.stringify(cart)); }catch(e){} }
+function addToCart(it,si){
+  var s=it.s[si]||{l:'',p:0};
+  var line=cart.filter(function(l){return l.n===it.n&&l.l===s.l;})[0];
+  if(line) line.q++; else cart.push({n:it.n,l:s.l,p:s.p,q:1});
+  save(); paintCart(); toast('اتضاف · '+money(s.p));
+}
+function paintCart(){
+  document.getElementById('cn').textContent=cartCount();
+  var body=document.getElementById('cartBody');
+  if(!cart.length){ body.innerHTML='<div class="empty">طبقك فاضي — دوس على أي طبق على السفرة وضيفه.</div>'; }
+  else{
+    body.innerHTML=cart.map(function(l,k){
+      return '<div class="ln2"><div class="nm2">'+l.n+(l.l?'<s>'+l.l+'</s>':'')+'</div>'+
+        '<div class="q"><button data-m="'+k+'">−</button><span>'+l.q+'</span><button data-p="'+k+'">+</button></div>'+
+        '<div class="pr2">'+money(l.p*l.q)+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(body.querySelectorAll('[data-p]'),function(b){ b.onclick=function(){ cart[+b.dataset.p].q++; save(); paintCart(); }; });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-m]'),function(b){ b.onclick=function(){ var k=+b.dataset.m; cart[k].q--; if(cart[k].q<=0) cart.splice(k,1); save(); paintCart(); }; });
+  }
+  document.getElementById('cartTot').textContent=money(cartSum());
+  var msg='طلب من منيو عم عيسى — فرع '+SHOP.branch+'\n';
+  cart.forEach(function(l){ msg+='• '+l.n+(l.l?' ('+l.l+')':'')+' × '+l.q+' — '+money(l.p*l.q)+'\n'; });
+  msg+='الإجمالي: '+money(cartSum());
+  document.getElementById('wa').href='https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(msg);
+}
+function openCart(){ cartSheet.classList.add('on'); cartSheet.setAttribute('aria-hidden','false'); scrim.classList.add('on'); paintCart(); }
+function closeCart(){ cartSheet.classList.remove('on'); cartSheet.setAttribute('aria-hidden','true'); scrim.classList.remove('on'); }
+document.getElementById('cartBtn').addEventListener('click',openCart);
+document.getElementById('cartX').addEventListener('click',closeCart);
+scrim.addEventListener('click',closeCart);
+document.getElementById('back').addEventListener('click',function(){ closeZoom(false); });
+stage.addEventListener('click',function(e){ if(e.target===stage||e.target===board) closeZoom(false); });
+document.getElementById('allBtn').addEventListener('click',function(){ toast('كل الأصناف على السفرة'); });
+
+var tEl=document.getElementById('toast'), tT;
+function toast(m){ tEl.textContent=m; tEl.classList.add('on'); clearTimeout(tT); tT=setTimeout(function(){tEl.classList.remove('on');},1900); }
+
+/* branches */
+Array.prototype.forEach.call(document.querySelectorAll('.br'),function(b){
+  b.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.br'),function(x){x.classList.remove('on');});
+    b.classList.add('on'); SHOP.branch=b.dataset.br; paintCart();
+  });
+});
+
+/* install banner */
+(function(){
+  var ib=document.getElementById('ib'), deferred=null, dismissed=0;
+  try{ dismissed=+(localStorage.getItem('ameesa4-ib')||0); }catch(e){}
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
+  window.addEventListener('appinstalled',function(){ try{localStorage.setItem('ameesa4-ib','9999999999999');}catch(e){} ib.classList.remove('on'); });
+  if(!standalone && Date.now()-dismissed>14*864e5){ setTimeout(function(){ ib.classList.add('on'); },2600); }
+  document.getElementById('ibX').addEventListener('click',function(){ ib.classList.remove('on'); try{localStorage.setItem('ameesa4-ib',String(Date.now()));}catch(e){} });
+  document.getElementById('ibYes').addEventListener('click',function(){
+    if(deferred){ deferred.prompt(); deferred=null; return; }
+    toast('من قائمة المتصفح اختار «إضافة للشاشة الرئيسية»');
+  });
+})();
+
+/* roll the cloth in on first paint */
+document.getElementById('app').classList.add('open');
+
+/* resize */
+var rz; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ var z=zoomed; drawBoard(); },180); });
+
+drawCats(); drawBoard(); paintCart();
+requestAnimationFrame(function(){ catsEl.scrollLeft = catsEl.scrollWidth; });
+</script>
 </body>
 </html>
