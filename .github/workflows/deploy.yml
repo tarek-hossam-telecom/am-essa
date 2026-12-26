@@ -18,29 +18,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the restaurant's own photos
-        run: |
-          set -euo pipefail
-          dl () {
-            curl -fsSL --retry 4 --retry-delay 2 -A 'Mozilla/5.0' "$1" -o "$2"
-            sz=$(stat -c%s "$2"); echo "$2 ${sz}b"; test "$sz" -gt 2000
-          }
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=800' hero.webp
-          dl 'https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/2887ca31-8bac-4fa2-8de1-2de830fa9cc0.jpg' logo.jpg
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/1A53A14E592E73A59DFE9ADB63D089F6?width=320' img-kofta.webp
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/14EABBB7C47900B92AC32E79A0E54783?width=320' img-kebab.webp
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/AD7A15E1D977F2F7E533560AAD1221A4?width=320' img-mosahab.webp
-          dl 'https://talabat.dhmedia.io/image/talabat/MenuItems/EB7BC7750205DE186A912968E23DCBD3?width=320' img-tarb.webp
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/FB83236E353D007F4528B9155E2F1489?width=320' img-mixed-grill.webp
-          dl 'https://talabat.dhmedia.io/image/talabat/Menuitems/346085030A278C49056AB841798B516F?width=320' img-pigeon.webp
       - name: Build site folder
         run: |
           set -euo pipefail
-          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           mkdir -p _site
-          cp index.html manifest.json icon.svg logo.jpg hero.webp img-*.webp _site/
-          rsvg-convert -w 192 -h 192 icon.svg -o _site/icon-192.png
-          rsvg-convert -w 512 -h 512 icon.svg -o _site/icon-512.png
+          for f in index.html manifest.json sw.js site.css table.css site.js app.css app.js desktop.css desktop.js menu.json preview.html icon.svg; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+          shopt -s nullglob
+          extra=( *.webp *.png *.woff2 )
+          if [ ${#extra[@]} -gt 0 ]; then cp "${extra[@]}" _site/; fi
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
